@@ -11,6 +11,8 @@ Tecnologías: **Laravel (PHP) + PostgreSQL + Blade (Bootstrap)**. Desarrollo por
 
 **Ciclo IV:** CU18 Registrar seguimiento de cliente · CU19 Cargar imágenes de propiedad · CU20 Generar reportes (filtros manuales o solicitud en lenguaje natural con IA, exportación a PDF y Excel, lectura y comandos por voz) · CU21 Gestionar geolocalización y mapa de la cartera · CU22 Gestionar propietarios · CU23 Gestionar categorías · CU24 Gestionar inquilinos · CU25 Registrar reseña de propiedad · CU31 Consultar historial de propiedad. Tablas nuevas: `seguimiento`, `inquilino` y `resena`.
 
+**Ciclo V:** CU32 Asistente virtual de propiedades (paquete Búsqueda y consulta de inmuebles) · CU33 Panel de indicadores (paquete Reportes y administración). Tablas nuevas: `conversacion` y `mensajeasistente`.
+
 **Sistema desplegado (Railway):** https://lit-inmobiliaria-production.up.railway.app — el catálogo es público; para el resto del sistema inicia sesión con los usuarios de la sección 4. Es un ambiente compartido: los cambios que se hagan ahí (usuarios, propiedades, fotos) se guardan en su propia base y no modifican los datos de este repositorio.
 
 El repositorio tiene dos carpetas principales: **`backend/`** (el proyecto Laravel: lógica, base de datos, rutas) y **`frontend/`** (las pantallas: vistas Blade). Ver la sección 6.
@@ -209,7 +211,7 @@ Contraseña de todos: `Lit2026*`
 | Asistente Administrativo | rjustiniano@inmobiliaria.com | Cobra y devuelve el efectivo de las **reservas**, **registra pagos** de los contratos (efectivo o tarjeta), consulta el **historial de pagos** y emite los **comprobantes** |
 | Cliente | croca@gmail.com | Entra al portal «Mis contratos y pagos». Esta cuenta de prueba no está asociada a ningún cliente del CRM, así que su portal sale vacío. Las cuentas reales de clientes se crean solas (ver la sección 5) |
 
-El panel de inicio muestra una tarjeta por módulo (Usuarios, Propiedades, Prospectos CRM, Catálogo, Calendario de visitas, Reservas, Contratos, Registrar pago, Historial de pagos, Reportes, Propietarios, Categorías, Bitácora), solo las que el rol puede usar; se configuran en `backend/config/paquetes.php`, donde cada tarjeta indica a cuál de los 6 paquetes del documento pertenece. El Cliente ve únicamente «Mis contratos y pagos». El número del caso de uso aparece, en gris suave, junto al título de cada pantalla (por ejemplo «Agendar visita (CU14)»).
+El panel de inicio muestra una tarjeta por módulo (Usuarios, Propiedades, Prospectos CRM, Catálogo, Calendario de visitas, Reservas, Contratos, Registrar pago, Historial de pagos, Reportes, Panel de indicadores, Propietarios, Categorías, Bitácora), solo las que el rol puede usar; se configuran en `backend/config/paquetes.php`, donde cada tarjeta indica a cuál de los 6 paquetes del documento pertenece. El Cliente ve únicamente «Mis contratos y pagos». El número del caso de uso aparece, en gris suave, junto al título de cada pantalla (por ejemplo «Agendar visita (CU14)»).
 
 El **catálogo público** (CU9, CU10 y CU11) lo puede ver cualquier persona, con o sin sesión. Los correos se guardan y se buscan siempre en **minúsculas**. Si el equipo creó más usuarios, los ves en el menú *Usuarios* con el administrador.
 
@@ -276,6 +278,7 @@ lit-inmobiliaria/
 │   │   │   ├── CU9_BuscarPropiedades/
 │   │   │   ├── CU10_FiltrarPropiedades/
 │   │   │   ├── CU11_VerDetallePropiedad/
+│   │   │   ├── CU32_AsistenteVirtual/
 │   │   │   └── Compartido/          ← la búsqueda que comparten el catálogo y el inventario
 │   │   ├── CrmGestionClientes/      ← P4: CRM y gestión de clientes
 │   │   │   ├── CU12_RegistrarClienteInteresado/
@@ -290,6 +293,7 @@ lit-inmobiliaria/
 │   │   │   └── Compartido/          ← agenda, dinero de reservas, comprobantes, pago con tarjeta, cuenta del cliente
 │   │   └── ReportesAdministracion/  ← P6: Reportes y administración
 │   │       ├── CU20_GenerarReportes/ · CU22_GestionarPropietarios/ · CU23_GestionarCategorias/ · CU31_ConsultarHistorialPropiedad/
+│   │       ├── CU33_PanelIndicadores/
 │   │       └── Bitacora/            ← bitácora del administrador (no es un caso de uso)
 │   ├── app/Models/                  ← una clase por tabla del diagrama de clases
 │   ├── app/Services/                ← HistorialService, BitacoraService, InstantaneaDatos (datos compartidos) y StripeService (pagos con tarjeta)
@@ -341,7 +345,7 @@ git add backend/database/datos
 git commit -m "Actualiza los datos compartidos"
 git push
 ```
-`datos:exportar` guarda todas las tablas del sistema en `backend/database/datos/datos.json` (es texto: puedes abrirlo y revisar qué se comparte) y copia las fotos de las propiedades a `backend/database/datos/uploads`. Las tablas nuevas de los próximos casos de uso entran solas. Los demás hacen `git pull` y `php artisan migrate:fresh --seed`.
+`datos:exportar` guarda todas las tablas del sistema en `backend/database/datos/datos.json` (es texto: puedes abrirlo y revisar qué se comparte) y copia las fotos de las propiedades a `backend/database/datos/uploads`. Las tablas nuevas de los próximos casos de uso entran solas (las conversaciones del asistente virtual no se comparten). Los demás hacen `git pull` y `php artisan migrate:fresh --seed`.
 **No compartas datos reales de personas** (correos o teléfonos de clientes verdaderos): el repositorio es de la materia.
 
 Para subir tus cambios:
@@ -438,3 +442,44 @@ Las pruebas automáticas **nunca** llaman a Gemini (usan respuestas simuladas).
 **Datos ficticios para probar los reportes.** `php artisan demo:poblar-reportes` crea datos de prueba realistas de los últimos 4 meses (8 propiedades, una por sector, en los sectores con menos propiedades reales y nunca en Equipetrol ni Zona Norte; `--sectores=` permite elegirlos a mano; clientes, seguimientos, visitas, reservas, contratos, pagos, inquilinos y reseñas) para ver los reportes con resultados. Solo **inserta** filas nuevas y las marca como demo (propietarios `DEMO - …` y clientes `@demo.lit.test`): `--quitar` borra todo lo demo y solo lo demo, `--fresh` lo recrea y `--sql=ruta` escribe el mismo plan como script SQL para PostgreSQL (con `--quitar --sql=ruta`, el script que lo borra). Usa los agentes que ya existen, no crea usuarios y no corre en producción sin `--force`. `php artisan datos:exportar` se niega mientras haya datos demo para que nunca entren al archivo compartido del equipo.
 
 **Base de datos del ciclo.** Las migraciones `2026_11_21_000028` a `000030` (`seguimiento`, `inquilino`, `resena`) son aditivas e idempotentes: no tocan los datos existentes y `php artisan migrate` puede correrse varias veces.
+
+## 12. Asistente virtual (CU32)
+
+En el **catálogo público** y en la ficha de cada propiedad hay un botón flotante que abre un chat. El visitante escribe o dicta lo que busca («departamento en alquiler en Equipetrol hasta 500», «¿qué hay nuevo?», «algo más barato») y recibe hasta 3 propiedades **disponibles** con enlace a la ficha y para agendar visita. No pide iniciar sesión y recuerda lo pedido durante la conversación.
+
+La búsqueda la hace **siempre el sistema**. La IA (Google Gemini) se usa solo para **interpretar** la frase y **redactar** la respuesta: no consulta la base ni recibe datos de propietarios o clientes, y lo que devuelve se valida antes de usarse. **Modo básico:** sin llave, con la IA caída o al llegar al tope del día, el asistente sigue respondiendo con reglas propias y textos fijos.
+
+Límites: mensajes de hasta 300 caracteres y 15 por minuto por conexión. Antes de guardar o de enviar un mensaje a la IA se quitan correos, teléfonos y el nombre que la persona diga de sí misma. `php artisan asistente:depurar` borra las conversaciones sin actividad hace más de 30 días (se ejecuta a mano).
+
+**Voz:** con Google Chrome o Microsoft Edge y permiso del micrófono se puede dictar la consulta y escuchar la respuesta (mismas condiciones que la voz de la sección 11).
+
+Variables opcionales del `backend/.env` (usa la misma `GEMINI_API_KEY` de la sección 11):
+
+| Variable | Para qué sirve |
+|---|---|
+| `ASISTENTE_LIMITE_DIARIO_IA` | Respuestas con IA por día antes de pasar al modo básico (por defecto 300) |
+| `ASISTENTE_DIAS_NOVEDADES` | Días que una propiedad se considera nueva (por defecto 30) |
+
+## 13. Panel de indicadores (CU33)
+
+Menú Panel → **Panel de indicadores** (`/indicadores`): cifras y gráficos de los últimos 30 días, 90 días, 6 meses o 12 meses, comparados con el periodo anterior. Lo que ve cada rol se decide en el servidor:
+
+| Rol | Qué ve |
+|---|---|
+| Administrador | Todo, y puede filtrar por agente |
+| Agente | Solo lo suyo: contratos, prospectos, visitas, propiedades y calificación (sin ingresos) |
+| Asistente | Ingresos, contratos nuevos y contratos por vencer |
+
+Las cifras se guardan 60 segundos. **Modo presentación:** pantalla completa con las cifras grandes, se actualiza sola cada minuto y se sale con **Esc**. Los gráficos usan Chart.js, incluido en el proyecto (`backend/public/vendor/chartjs`).
+
+**Datos ficticios del Ciclo V** (para ver el panel y el asistente con contenido), dentro de `backend`:
+
+```
+php artisan demo:poblar-reportes --ciclo5             # los agrega (si ya están, no duplica)
+php artisan demo:poblar-reportes --ciclo5 --quitar    # borra solo los del Ciclo V
+```
+Con `--ciclo5 --sql=ruta` se escribe el mismo plan como script SQL para PostgreSQL, y con `--ciclo5 --quitar --sql=ruta` el que lo borra. Si también se van a cargar por SQL los datos de la sección 11, hay que cargarlos antes. `--quitar` sin `--ciclo5` borra todo lo demo.
+
+**Para probar:** usa las cuentas de la sección 4 (Administrador, Agente y Asistente); el asistente virtual no necesita cuenta.
+
+**Base de datos del ciclo.** Las migraciones `2026_12_09_000032` y `000033` (`conversacion` y `mensajeasistente`) son aditivas e idempotentes. El panel de indicadores no crea tablas.

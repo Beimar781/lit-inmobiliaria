@@ -28,13 +28,17 @@ class AsistenteController extends Controller
             ? $conversacion->mensajes()->orderByDesc('idmensaje')->limit(30)->get()->reverse()->values()
             : collect();
 
+        // Las tarjetas de toda la conversación se buscan de una sola vez (y solo las que sigan disponibles).
+        $tarjetas = collect($buscador->porIds($mensajes->flatMap(fn (MensajeAsistente $m) => $m->propiedades ?? [])->unique()->values()->all()))
+            ->keyBy('id');
+
         return response()->json([
             'mensajes' => $mensajes->map(fn (MensajeAsistente $m) => [
                 'emisor' => $m->emisor,
                 'texto' => $m->texto,
                 'origen' => $m->origen,
                 'hora' => $m->fecha->format('H:i'),
-                'propiedades' => $buscador->porIds($m->propiedades ?? []),
+                'propiedades' => collect($m->propiedades ?? [])->map(fn ($id) => $tarjetas->get($id))->filter()->values()->all(),
             ]),
             'preferencias' => (object) ($conversacion?->preferencias ?? []),
             'saludo' => Plantillas::SALUDO,

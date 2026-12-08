@@ -9,6 +9,7 @@ use App\Models\Propiedad;
 use App\Models\Ubicacion;
 use App\Modules\BusquedaConsulta\CU32_AsistenteVirtual\InterpretadorBasico;
 use App\Modules\BusquedaConsulta\CU32_AsistenteVirtual\Plantillas;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Testing\TestResponse;
 
@@ -205,6 +206,21 @@ class CU32_AsistenteBasicoTest extends SistemaTestCase
             ->assertJsonPath('mensajes.0.texto', 'casa en Equipetrol')
             ->assertJsonPath('mensajes.1.propiedades.0.id', $casa->idpropiedad)
             ->assertJsonPath('preferencias.zona', 'Equipetrol');
+    }
+
+    public function test_recuperar_una_conversacion_larga_no_repite_consultas(): void
+    {
+        $casa = $this->inmueble('Equipetrol');
+        for ($i = 0; $i < 6; $i++) {
+            $this->decir('casa en Equipetrol');
+        }
+
+        DB::enableQueryLog();
+        $this->getJson(route('asistente.conversacion'))->assertOk()
+            ->assertJsonCount(12, 'mensajes')
+            ->assertJsonPath('mensajes.11.propiedades.0.id', $casa->idpropiedad);
+
+        $this->assertLessThanOrEqual(10, count(DB::getQueryLog()));
     }
 
     public function test_correos_telefonos_y_nombres_no_se_guardan(): void
