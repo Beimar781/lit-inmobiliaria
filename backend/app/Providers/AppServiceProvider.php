@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Http\Middleware\VerificarCuentaActiva;
 use App\Models\Usuario;
+use App\Modules\BusquedaConsulta\CU32_AsistenteVirtual\Plantillas;
 use App\Services\BitacoraService;
 use App\Modules\ReportesAdministracion\CU20_GenerarReportes\ServicioDeIa;
 use App\Modules\ReportesAdministracion\CU20_GenerarReportes\ServicioGemini;
@@ -50,6 +51,11 @@ class AppServiceProvider extends ServiceProvider
             RateLimiter::for($nombre, fn (Request $request) => Limit::perMinute(30)->by($request->user()?->idusuario ?: $request->ip()));
         }
         RateLimiter::for('reportes-exportar', fn (Request $request) => Limit::perMinute(15)->by($request->user()?->idusuario ?: $request->ip()));
+
+        // CU32: mensajes al asistente virtual por conexión (cada uno puede consumir cuota de la IA).
+        RateLimiter::for('asistente', fn (Request $request) => Limit::perMinute((int) config('asistente.mensajes_por_minuto'))
+            ->by($request->ip())
+            ->response(fn () => response()->json(['message' => Plantillas::MUY_RAPIDO], 429)));
 
         $this->correoDeRecuperacion();
 
