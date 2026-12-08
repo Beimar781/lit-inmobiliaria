@@ -70,33 +70,58 @@ final class GeneradorSqlDemo
         return implode("\n", $sql);
     }
 
-    /** Script que borra solo lo demo, en el orden de las llaves foráneas. */
-    public function quitar(): string
+    /** Script de los datos del Ciclo 5 (CU32 y CU33): mismo mecanismo, con su propia marca para no duplicar. */
+    public function poblarCiclo5(array $ops, CarbonImmutable $hoy): string
     {
+        $sql = $this->poblar($ops, $hoy);
+        $inicio = strpos($sql, '-- Aborta si ya existen');
+        $fin = strpos($sql, '    IF NOT EXISTS (SELECT 1 FROM usuario');
+
+        $guarda = "-- Aborta si ya existen los datos del Ciclo 5 (para no duplicarlos) o si no hay agentes.\nDO $$\nBEGIN\n"
+            . "    IF EXISTS (SELECT 1 FROM conversacion WHERE token LIKE '" . MarcasDemo::PREFIJO_TOKEN . "%')\n"
+            . "       OR EXISTS (SELECT 1 FROM propietario WHERE nombre LIKE '" . MarcasDemo::PREFIJO_CICLO5 . "%') THEN\n"
+            . "        RAISE EXCEPTION 'Los datos demo del Ciclo 5 ya existen: no se vuelve a cargar nada.';\n    END IF;\n";
+        $sql = substr($sql, 0, $inicio) . $guarda . substr($sql, $fin);
+
+        return str_replace(
+            ['PARA PROBAR LOS REPORTES', 'demo:poblar-reportes --sql=<ruta>', 'quitar_datos_demo.sql'],
+            ['DEL CICLO 5 (asistente e indicadores)', 'demo:poblar-reportes --ciclo5 --sql=<ruta>', 'quitar_datos_demo_ciclo5.sql'],
+            $sql,
+        );
+    }
+
+    /** Script que borra solo lo demo, en el orden de las llaves foráneas. */
+    public function quitar(bool $soloCiclo5 = false): string
+    {
+        $propietario = $soloCiclo5 ? MarcasDemo::PREFIJO_CICLO5 : MarcasDemo::PREFIJO_PROPIETARIO;
+        $dominio = $soloCiclo5 ? MarcasDemo::DOMINIO_CICLO5 : MarcasDemo::DOMINIO_CLIENTE;
+        $conversaciones = "SELECT idconversacion FROM conversacion WHERE token LIKE '" . MarcasDemo::PREFIJO_TOKEN . "%'";
         $props = "SELECT idpropiedad FROM demo_props";
         $clientes = "SELECT idcliente FROM demo_clientes";
         $deDemo = "idpropiedad IN ({$props}) OR idcliente IN ({$clientes})";
 
         $sql = [
             '-- =====================================================================',
-            '-- BORRA TODO LO DEMO de LIT Inmobiliaria (y solo lo demo).',
-            "-- Lo demo: propietarios 'DEMO - ...', sus propiedades y los clientes con correo " . MarcasDemo::DOMINIO_CLIENTE . '.',
+            $soloCiclo5 ? '-- BORRA SOLO LOS DATOS DEMO DEL CICLO 5 de LIT Inmobiliaria.' : '-- BORRA TODO LO DEMO de LIT Inmobiliaria (y solo lo demo).',
+            "-- Lo demo: propietarios '{$propietario}...', sus propiedades, los clientes con correo {$dominio} y las conversaciones '" . MarcasDemo::PREFIJO_TOKEN . "...'.",
             '-- También se borra lo que cuelgue de esas propiedades o clientes (visitas, reservas, contratos, pagos...).',
-            '-- Generado con: php artisan demo:poblar-reportes --quitar --sql=<ruta>. Para PostgreSQL.',
+            '-- Generado con: php artisan demo:poblar-reportes ' . ($soloCiclo5 ? '--ciclo5 ' : '') . '--quitar --sql=<ruta>. Para PostgreSQL.',
             '-- Nota: si alguien subió fotos a una propiedad demo, se borran sus filas pero no los archivos del disco.',
             '-- =====================================================================',
             '',
             'BEGIN;',
             '',
             'CREATE TEMP TABLE demo_props ON COMMIT DROP AS',
-            "SELECT idpropiedad, idubicacion FROM propiedad WHERE idpropietario IN (SELECT idpropietario FROM propietario WHERE nombre LIKE '" . MarcasDemo::PREFIJO_PROPIETARIO . "%');",
+            "SELECT idpropiedad, idubicacion FROM propiedad WHERE idpropietario IN (SELECT idpropietario FROM propietario WHERE nombre LIKE '" . $propietario . "%');",
             'CREATE TEMP TABLE demo_clientes ON COMMIT DROP AS',
-            "SELECT idcliente FROM cliente WHERE email LIKE '%" . MarcasDemo::DOMINIO_CLIENTE . "';",
+            "SELECT idcliente FROM cliente WHERE email LIKE '%" . $dominio . "';",
             'CREATE TEMP TABLE demo_contratos ON COMMIT DROP AS',
             "SELECT idcontrato FROM contrato WHERE {$deDemo};",
             'CREATE TEMP TABLE demo_reservas ON COMMIT DROP AS',
             "SELECT idreserva FROM reserva WHERE {$deDemo};",
             '',
+            "DELETE FROM mensajeasistente WHERE idconversacion IN ({$conversaciones});",
+            "DELETE FROM conversacion WHERE idconversacion IN ({$conversaciones});",
             'DELETE FROM tipopago WHERE idpago IN (SELECT idpago FROM pago WHERE idcontrato IN (SELECT idcontrato FROM demo_contratos));',
             'DELETE FROM pago WHERE idcontrato IN (SELECT idcontrato FROM demo_contratos);',
             "DELETE FROM resena WHERE {$deDemo};",
@@ -112,7 +137,7 @@ final class GeneradorSqlDemo
             "DELETE FROM propiedad WHERE idpropiedad IN ({$props});",
             'DELETE FROM ubicacion WHERE idubicacion IN (SELECT idubicacion FROM demo_props WHERE idubicacion IS NOT NULL);',
             "DELETE FROM cliente WHERE idcliente IN ({$clientes});",
-            "DELETE FROM propietario WHERE nombre LIKE '" . MarcasDemo::PREFIJO_PROPIETARIO . "%';",
+            "DELETE FROM propietario WHERE nombre LIKE '" . $propietario . "%';",
             '',
             'COMMIT;',
             '',
@@ -189,6 +214,7 @@ final class GeneradorSqlDemo
             'cliente' => $cliente(),
             'reserva' => '(SELECT idreserva FROM reserva WHERE idcliente = ' . $cliente() . ' AND idpropiedad = ' . $propiedad() . ')',
             'contrato' => $contrato(),
+            'conversacion' => '(SELECT idconversacion FROM conversacion WHERE token = ' . $this->q($c['token']) . ')',
             'pago' => '(SELECT idpago FROM pago WHERE idcontrato = ' . $contrato() . ' AND fechapago = ' . $this->q($c['fechapago']) . ')',
             default => throw new RuntimeException("No se sabe enlazar una fila de {$tabla}."),
         };

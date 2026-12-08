@@ -15,17 +15,27 @@ use Illuminate\Support\Facades\DB;
 final class QuitadorDemo
 {
     /** @return array<string, int> filas borradas por tabla */
-    public function quitar(): array
+    public function quitar(bool $soloCiclo5 = false): array
     {
-        return DB::transaction(function () {
+        $propietario = $soloCiclo5 ? MarcasDemo::PREFIJO_CICLO5 : MarcasDemo::PREFIJO_PROPIETARIO;
+        $dominio = $soloCiclo5 ? MarcasDemo::DOMINIO_CICLO5 : MarcasDemo::DOMINIO_CLIENTE;
+
+        return DB::transaction(function () use ($propietario, $dominio) {
             $conteo = [];
 
+            // CU32: las conversaciones ficticias del asistente (sus mensajes caen con ellas).
+            $conversaciones = DB::table('conversacion')->where('token', 'like', MarcasDemo::PREFIJO_TOKEN . '%')->pluck('idconversacion')->all();
+            if ($conversaciones !== []) {
+                $conteo['mensajeasistente'] = DB::table('mensajeasistente')->whereIn('idconversacion', $conversaciones)->delete();
+                $conteo['conversacion'] = DB::table('conversacion')->whereIn('idconversacion', $conversaciones)->delete();
+            }
+
             $props = DB::table('propiedad')
-                ->whereIn('idpropietario', DB::table('propietario')->where('nombre', 'like', MarcasDemo::PREFIJO_PROPIETARIO . '%')->select('idpropietario'))
+                ->whereIn('idpropietario', DB::table('propietario')->where('nombre', 'like', $propietario . '%')->select('idpropietario'))
                 ->pluck('idubicacion', 'idpropiedad')->all();
             $idsProps = array_map('intval', array_keys($props));
             $ubicaciones = array_values(array_filter(array_map('intval', $props)));
-            $clientes = DB::table('cliente')->where('email', 'like', '%' . MarcasDemo::DOMINIO_CLIENTE)->pluck('idcliente')->map(fn ($id) => (int) $id)->all();
+            $clientes = DB::table('cliente')->where('email', 'like', '%' . $dominio)->pluck('idcliente')->map(fn ($id) => (int) $id)->all();
 
             $deDemo = fn (Builder $q, string $columnaPropiedad = 'idpropiedad', string $columnaCliente = 'idcliente') => $q
                 ->whereIn($columnaPropiedad, $idsProps)->orWhereIn($columnaCliente, $clientes);
@@ -58,7 +68,7 @@ final class QuitadorDemo
             $borrar('propiedad', DB::table('propiedad')->whereIn('idpropiedad', $idsProps));
             $borrar('ubicacion', DB::table('ubicacion')->whereIn('idubicacion', $ubicaciones));
             $borrar('cliente', DB::table('cliente')->whereIn('idcliente', $clientes));
-            $borrar('propietario', DB::table('propietario')->where('nombre', 'like', MarcasDemo::PREFIJO_PROPIETARIO . '%'));
+            $borrar('propietario', DB::table('propietario')->where('nombre', 'like', $propietario . '%'));
 
             return $conteo;
         });

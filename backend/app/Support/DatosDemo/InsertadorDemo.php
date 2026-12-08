@@ -19,6 +19,7 @@ final class InsertadorDemo
     private const LLAVES = [
         'propietario' => 'idpropietario', 'ubicacion' => 'idubicacion', 'propiedad' => 'idpropiedad', 'cliente' => 'idcliente',
         'reserva' => 'idreserva', 'contrato' => 'idcontrato', 'pago' => 'idpago',
+        'conversacion' => 'idconversacion',
     ];
 
     /** @var array<string, int> ids de las filas insertadas, por tabla y clave natural */

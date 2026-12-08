@@ -23,6 +23,7 @@ class InstantaneaDatos
     private const IGNORADAS = [
         'migrations', 'sessions', 'cache', 'cache_locks', 'jobs', 'job_batches',
         'failed_jobs', 'password_reset_tokens', 'users',
+        'conversacion', 'mensajeasistente', // consultas de visitantes al asistente (CU32): no se comparten
     ];
 
     private const OPCIONES_JSON = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR;

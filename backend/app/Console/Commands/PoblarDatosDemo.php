@@ -6,6 +6,7 @@ use App\Modules\AgendaVisitasPagos\Compartido\AgendaDeVisitas;
 use App\Support\DatosDemo\GeneradorSqlDemo;
 use App\Support\DatosDemo\InsertadorDemo;
 use App\Support\DatosDemo\MarcasDemo;
+use App\Support\DatosDemo\PlanDeDatosCiclo5;
 use App\Support\DatosDemo\PlanDeDatosDemo;
 use App\Support\DatosDemo\QuitadorDemo;
 use App\Support\DatosDemo\SelectorDeSectores;
@@ -22,10 +23,13 @@ use Illuminate\Support\Facades\File;
  *   php artisan demo:poblar-reportes --quitar             borra TODO lo demo (y solo lo demo)
  *   php artisan demo:poblar-reportes --sql=ruta.sql       NO toca la base: escribe el mismo plan como script SQL (PostgreSQL)
  *   php artisan demo:poblar-reportes --quitar --sql=ruta  escribe el script SQL que borra lo demo
+ *   php artisan demo:poblar-reportes --ciclo5             agrega SOLO lo del Ciclo 5 (asistente e indicadores), sin duplicar
+ *   Con --ciclo5, las opciones --quitar, --fresh y --sql actúan solo sobre lo del Ciclo 5.
  */
 class PoblarDatosDemo extends Command
 {
     protected $signature = 'demo:poblar-reportes
+        {--ciclo5 : Trabaja solo con los datos demo del Ciclo 5 (CU32 y CU33)}
         {--fresh : Borra los datos demo y los vuelve a crear}
         {--quitar : Borra todos los datos demo (y solo los demo)}
         {--sql= : En vez de tocar la base, escribe un script SQL en esta ruta}
@@ -59,7 +63,11 @@ class PoblarDatosDemo extends Command
             return $this->quitar();
         }
 
-        if (MarcasDemo::existen()) {
+        if ($this->option('ciclo5')) {
+            return $this->poblarCiclo5($hoy);
+        }
+
+        if (MarcasDemo::existeCiclo4()) {
             if (! $this->option('fresh')) {
                 $this->warn('Ya existen datos demo: no se crea nada. Usa --fresh para recrearlos o --quitar para borrarlos.');
 
@@ -86,16 +94,38 @@ class PoblarDatosDemo extends Command
         return self::SUCCESS;
     }
 
+    private function poblarCiclo5(CarbonImmutable $hoy): int
+    {
+        if (MarcasDemo::existeCiclo5()) {
+            if (! $this->option('fresh')) {
+                $this->warn('Los datos demo del Ciclo 5 ya existen: no se crea nada.');
+
+                return self::SUCCESS;
+            }
+            $this->quitar();
+        }
+
+        $conteo = app(InsertadorDemo::class)->insertar((new PlanDeDatosCiclo5($hoy))->construir());
+
+        $this->info('Datos demo del Ciclo 5 creados (fecha de referencia ' . $hoy->format('d/m/Y') . '):');
+        $this->mostrar($conteo, 'Creadas');
+        $this->line('Para borrarlos: php artisan demo:poblar-reportes --ciclo5 --quitar');
+
+        return self::SUCCESS;
+    }
+
     private function quitar(): int
     {
-        if (! MarcasDemo::existen()) {
+        $soloCiclo5 = (bool) $this->option('ciclo5');
+
+        if ($soloCiclo5 ? ! MarcasDemo::existeCiclo5() : ! MarcasDemo::existen()) {
             $this->info('No hay datos demo que borrar.');
 
             return self::SUCCESS;
         }
 
         $this->info('Datos demo borrados:');
-        $this->mostrar(app(QuitadorDemo::class)->quitar(), 'Borradas');
+        $this->mostrar(app(QuitadorDemo::class)->quitar($soloCiclo5), 'Borradas');
 
         return self::SUCCESS;
     }
@@ -105,7 +135,9 @@ class PoblarDatosDemo extends Command
         $generador = new GeneradorSqlDemo();
 
         if ($this->option('quitar')) {
-            $sql = $generador->quitar();
+            $sql = $generador->quitar((bool) $this->option('ciclo5'));
+        } elseif ($this->option('ciclo5')) {
+            $sql = $generador->poblarCiclo5((new PlanDeDatosCiclo5($hoy))->construir(), $hoy);
         } else {
             $sectores = $this->sectores();
             if ($sectores === null) {
