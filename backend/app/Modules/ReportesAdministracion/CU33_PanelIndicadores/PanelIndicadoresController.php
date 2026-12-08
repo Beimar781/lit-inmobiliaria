@@ -3,6 +3,8 @@
 namespace App\Modules\ReportesAdministracion\CU33_PanelIndicadores;
 
 use App\Http\Controllers\Controller;
+use App\Models\Rol;
+use App\Models\Usuario;
 use App\Services\BitacoraService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\View\View;
@@ -26,6 +28,11 @@ class PanelIndicadoresController extends Controller
             'datos' => $indicadores->paraRol($request->user(), $periodo, $agente),
             'periodo' => $periodo,
             'agente' => $agente,
+            'agentes' => $request->user()->tieneRol(Rol::ADMINISTRADOR)
+                ? Usuario::whereHas('rol', fn ($r) => $r->where('nombre', Rol::AGENTE))->orderBy('nombre')->pluck('nombre', 'idusuario')
+                : null,
+            'enlaces' => EnlacesDeIndicadores::para($request->user(), $periodo, $agente),
+            'verContratos' => $request->user()->tieneRol(Rol::ADMINISTRADOR, Rol::AGENTE),
         ]);
     }
 
