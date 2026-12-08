@@ -32,6 +32,19 @@ class ServicioGemini implements ServicioDeIa
         return $this->generar($instruccion, json_encode($datosAgregados, JSON_UNESCAPED_UNICODE), false);
     }
 
+    public function generarJson(string $instrucciones, string $entrada): ?array
+    {
+        $texto = $this->generar($instrucciones, $entrada, true);
+        $datos = $texto === null ? null : json_decode($texto, true);
+
+        return is_array($datos) ? $datos : null;
+    }
+
+    public function redactar(string $instrucciones, array $datos): ?string
+    {
+        return $this->generar($instrucciones, json_encode($datos, JSON_UNESCAPED_UNICODE), false);
+    }
+
     private function generar(string $instruccion, string $contenido, bool $json): ?string
     {
         if (! $this->disponible()) {

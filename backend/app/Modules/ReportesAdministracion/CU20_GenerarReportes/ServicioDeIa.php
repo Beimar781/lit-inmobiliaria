@@ -22,4 +22,10 @@ interface ServicioDeIa
 
     /** Redacta un resumen breve a partir de cifras agregadas. Devuelve null si no se pudo. */
     public function resumir(array $datosAgregados): ?string;
+
+    /** Genérico (lo usa el asistente del CU32): responde un objeto JSON a partir de unas instrucciones. Null si no se pudo. */
+    public function generarJson(string $instrucciones, string $entrada): ?array;
+
+    /** Genérico (CU32): redacta un texto a partir de unas instrucciones y unos datos. Null si no se pudo. */
+    public function redactar(string $instrucciones, array $datos): ?string;
 }

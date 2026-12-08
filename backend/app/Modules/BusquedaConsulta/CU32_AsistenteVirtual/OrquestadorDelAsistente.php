@@ -3,11 +3,13 @@
 namespace App\Modules\BusquedaConsulta\CU32_AsistenteVirtual;
 
 use App\Models\MensajeAsistente;
+use App\Modules\ReportesAdministracion\CU20_GenerarReportes\ServicioDeIa;
 use Illuminate\Contracts\Session\Session;
 
 /**
  * CU32: dirige cada mensaje: interpreta, une las preferencias con las de la conversación, busca (siempre el sistema),
  * arma la respuesta y deja registrada la conversación.
+ * La IA solo interpreta y redacta; si no está disponible, falla o se llegó al tope del día, responde el motor básico.
  */
 class OrquestadorDelAsistente
 {
@@ -15,6 +17,9 @@ class OrquestadorDelAsistente
         private readonly InterpretadorBasico $basico,
         private readonly BuscadorRecomendador $buscador,
         private readonly ConversacionService $conversaciones,
+        private readonly InterpretadorConIa $conIa,
+        private readonly RedactorDeRespuesta $redactor,
+        private readonly ServicioDeIa $ia,
     ) {
     }
 
@@ -24,12 +29,35 @@ class OrquestadorDelAsistente
         $conversacion = $this->conversaciones->obtenerOCrear($sesion);
         $anteriores = $this->conversaciones->preferencias($conversacion);
         $intencion = $this->basico->interpretar($mensaje);
+        $usarIa = $this->puedeUsarIa();
+        $conIa = false;
+
+        // Lo que el motor básico ya marca como privado, fuera de tema o reinicio no se envía a la IA.
+        if ($usarIa && ! $intencion->estaBloqueada() && $intencion->tipo !== Intencion::REINICIAR) {
+            $interpretada = $this->conIa->interpretar($mensaje, $anteriores, $intencion);
+            if ($interpretada !== null) {
+                $intencion = $interpretada;
+                $conIa = true;
+            } else {
+                $usarIa = false; // si no respondió, no se la vuelve a esperar para redactar
+            }
+        }
 
         [$texto, $propiedades, $sugerencias, $preferencias] = $this->resolver($intencion, $anteriores);
 
+        if ($usarIa && $propiedades !== []) {
+            $redactado = $this->redactor->redactar($intencion->tipo, $preferencias, $propiedades, $texto);
+            if ($redactado !== null) {
+                $texto = $redactado;
+                $conIa = true;
+            }
+        }
+
+        $origen = $conIa ? MensajeAsistente::ORIGEN_IA : MensajeAsistente::ORIGEN_BASICO;
+
         $this->conversaciones->registrar($conversacion, MensajeAsistente::EMISOR_USUARIO, $mensaje);
         $this->conversaciones->guardar($conversacion, $preferencias, $intencion->preferencias->zona);
-        $this->conversaciones->registrar($conversacion, MensajeAsistente::EMISOR_ASISTENTE, $texto, array_column($propiedades, 'id'), MensajeAsistente::ORIGEN_BASICO);
+        $this->conversaciones->registrar($conversacion, MensajeAsistente::EMISOR_ASISTENTE, $texto, array_column($propiedades, 'id'), $origen);
 
         return [
             'respuesta' => $texto,
@@ -37,8 +65,16 @@ class OrquestadorDelAsistente
             'sugerencias' => $sugerencias,
             'preferencias' => $preferencias->aArreglo(),
             'intencion' => $intencion->tipo,
-            'origen' => MensajeAsistente::ORIGEN_BASICO,
+            'origen' => $origen,
         ];
+    }
+
+    /** Hay llave y no se llegó al tope diario de respuestas con IA. */
+    private function puedeUsarIa(): bool
+    {
+        return $this->ia->disponible()
+            && MensajeAsistente::where('origen', MensajeAsistente::ORIGEN_IA)->where('fecha', '>=', now()->startOfDay())->count()
+                < (int) config('asistente.limite_diario_ia');
     }
 
     /** @return array{0: string, 1: array, 2: string[], 3: Preferencias} [texto, tarjetas, sugerencias, preferencias que quedan] */
