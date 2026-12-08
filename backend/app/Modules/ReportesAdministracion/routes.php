@@ -7,6 +7,7 @@ use App\Modules\ReportesAdministracion\CU20_GenerarReportes\ReporteController;
 use App\Modules\ReportesAdministracion\CU22_GestionarPropietarios\PropietarioController;
 use App\Modules\ReportesAdministracion\CU23_GestionarCategorias\CategoriaController;
 use App\Modules\ReportesAdministracion\CU31_ConsultarHistorialPropiedad\HistorialPropiedadController;
+use App\Modules\ReportesAdministracion\CU33_PanelIndicadores\PanelIndicadoresController;
 use Illuminate\Support\Facades\Route;
 
 // Paquete P6 - Reportes y Administración del sistema
@@ -46,4 +47,10 @@ Route::middleware(['auth', RolMiddleware::class . ':' . Rol::ADMINISTRADOR . ','
     Route::post('/reportes/interpretar', [ReporteController::class, 'interpretar'])->middleware('throttle:10,1')->name('reportes.interpretar');
     Route::get('/reportes/generar', [ReporteController::class, 'generar'])->middleware('throttle:reportes-generar')->name('reportes.generar');
     Route::get('/reportes/exportar/{formato}', [ReporteController::class, 'exportar'])->middleware('throttle:reportes-exportar')->name('reportes.exportar');
+});
+
+// CU33 - Panel de indicadores (Administrador, Agente y Asistente; qué ve cada rol lo decide el servicio)
+Route::middleware(['auth', RolMiddleware::class . ':' . Rol::ADMINISTRADOR . ',' . Rol::AGENTE . ',' . Rol::ASISTENTE])->group(function () {
+    Route::get('/indicadores', [PanelIndicadoresController::class, 'index'])->name('indicadores.index');
+    Route::get('/indicadores/datos', [PanelIndicadoresController::class, 'datos'])->middleware('throttle:60,1')->name('indicadores.datos');
 });

@@ -73,6 +73,7 @@ class BitacoraService
         'UBICACION_MODIFICADA' => 'Ubicación de propiedad modificada',
         'REPORTE_GENERADO' => 'Reporte generado',
         'REPORTE_EXPORTADO' => 'Reporte exportado',
+        'PANEL_INDICADORES_CONSULTADO' => 'Panel de indicadores consultado',
     ];
 
     /**
