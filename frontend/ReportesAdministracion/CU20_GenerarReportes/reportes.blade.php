@@ -233,25 +233,18 @@
     </script>
 @endpush
 @push('scripts')
+    <script src="{{ asset('js/voz.js') }}"></script>
     <script>
         (function () {
-            var Reconocimiento = window.SpeechRecognition || window.webkitSpeechRecognition;
-            var sintesis = 'speechSynthesis' in window;
+            var Reconocimiento = window.LitVoz.Reconocimiento;
+            var sintesis = window.LitVoz.sintesis;
 
             function porId(id) { return document.getElementById(id); }
             function mostrar(boton) { if (boton) { boton.classList.remove('d-none'); } }
             function decir(estado, texto) { if (estado) { estado.textContent = texto; } }
 
             // ---------- Salida de voz: lee un texto en español con la mejor voz que tenga el navegador ----------
-            function elegirVoz() {
-                var voces = window.speechSynthesis.getVoices().filter(function (v) { return /^es/i.test(v.lang); });
-                var orden = ['es-BO', 'es-MX', 'es-US', 'es-419', 'es-AR', 'es-ES'];
-                for (var i = 0; i < orden.length; i++) {
-                    var v = voces.filter(function (x) { return x.lang.replace('_', '-') === orden[i]; })[0];
-                    if (v) { return v; }
-                }
-                return voces[0] || null;
-            }
+            var elegirVoz = window.LitVoz.elegirVoz; // compartida con el asistente virtual (public/js/voz.js)
 
             // El botón «Detener voz» aparece mientras el sistema habla o escucha y corta lo que esté pasando.
             var detener = porId('btn-detener-voz');

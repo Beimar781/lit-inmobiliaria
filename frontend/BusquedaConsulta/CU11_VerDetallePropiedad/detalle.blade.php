@@ -5,6 +5,7 @@
 @php($colores = ['DISPONIBLE' => 'success', 'RESERVADO' => 'warning', 'VENDIDO' => 'secondary', 'ALQUILADO' => 'info'])
 
 @section('contenido')
+<x-asistente-virtual />
 <a href="{{ route('catalogo.index') }}" class="text-decoration-none">&larr; Volver al catálogo</a>
 
 <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 my-3">

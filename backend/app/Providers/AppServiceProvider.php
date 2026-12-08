@@ -13,6 +13,7 @@ use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
@@ -60,6 +61,9 @@ class AppServiceProvider extends ServiceProvider
         $this->correoDeRecuperacion();
 
         $this->cargarModulos();
+
+        // CU32: <x-asistente-virtual /> en las páginas públicas del catálogo.
+        Blade::component('busquedaconsulta::CU32_AsistenteVirtual.asistente', 'asistente-virtual');
     }
 
     /** CU3: texto en español del correo con el enlace para recuperar la contraseña. */

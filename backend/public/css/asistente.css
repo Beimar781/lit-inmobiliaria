@@ -1,0 +1,52 @@
+/* CU32: chat flotante del asistente virtual */
+.asistente-boton { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1040; display: flex; align-items: center; gap: .5rem;
+    border: 0; border-radius: 999px; padding: .85rem 1.25rem; background: #0d6efd; color: #fff; font-weight: 600; box-shadow: 0 .5rem 1.25rem rgba(13,110,253,.4); }
+.asistente-boton:hover { background: #0b5ed7; }
+.asistente-panel { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1045; display: flex; flex-direction: column;
+    width: 380px; height: 600px; max-height: calc(100vh - 2.5rem); background: #fff; border-radius: 1rem; overflow: hidden;
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.25); animation: asistente-entra .25s ease-out; }
+.asistente-panel[hidden], .asistente [hidden] { display: none !important; }
+.asistente-cabecera { display: flex; justify-content: space-between; align-items: center; padding: .7rem 1rem; background: #212529; color: #fff; }
+.asistente-linea { font-size: .75rem; color: #ced4da; }
+.asistente-punto { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: #20c997; }
+.asistente-acciones button { background: none; border: 0; color: #fff; font-size: 1.15rem; line-height: 1; padding: .3rem .45rem; border-radius: .4rem; }
+.asistente-acciones button:hover, .asistente-acciones button[aria-pressed="true"] { background: rgba(255,255,255,.18); }
+.asistente button:focus-visible, .asistente a:focus-visible, .asistente input:focus-visible { outline: 3px solid #ffc107; outline-offset: 1px; }
+.asistente-mensajes { flex: 1; overflow-y: auto; padding: .9rem; background: #f8f9fa; }
+.asistente-fila { display: flex; gap: .5rem; margin-bottom: .75rem; animation: asistente-entra .2s ease-out; }
+.asistente-fila.es-usuario { justify-content: flex-end; }
+.asistente-avatar { flex: 0 0 auto; width: 2rem; height: 2rem; border-radius: 50%; background: #0d6efd; color: #fff; font-size: .7rem;
+    font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.asistente-columna { max-width: 82%; min-width: 0; }
+.asistente-burbuja { padding: .55rem .8rem; border-radius: 1rem; background: #fff; border: 1px solid #dee2e6; font-size: .9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.es-usuario .asistente-burbuja { background: #0d6efd; border-color: #0d6efd; color: #fff; }
+.asistente-hora { font-size: .68rem; color: #868e96; margin-top: .15rem; }
+.es-usuario .asistente-hora { text-align: right; }
+.asistente-tarjeta { margin-top: .5rem; border: 1px solid #dee2e6; border-radius: .75rem; background: #fff; overflow: hidden; }
+.asistente-tarjeta img, .asistente-sin-foto { display: block; width: 100%; height: 120px; object-fit: cover; }
+.asistente-sin-foto { display: flex; align-items: center; justify-content: center; background: #e9ecef; color: #6c757d; font-size: .8rem; }
+.asistente-datos { padding: .6rem .75rem; font-size: .8rem; }
+.asistente-precio { font-size: 1.05rem; font-weight: 700; color: #0d6efd; }
+.asistente-precio del { font-size: .8rem; font-weight: 400; color: #868e96; margin-right: .35rem; }
+.asistente-botones { display: flex; gap: .4rem; margin-top: .45rem; }
+.asistente-botones a { flex: 1; text-align: center; }
+.asistente-chips { display: flex; flex-wrap: wrap; gap: .35rem; padding: .5rem .75rem 0; }
+.asistente-chips button { border: 1px solid #0d6efd; background: #fff; color: #0d6efd; border-radius: 999px; font-size: .78rem; padding: .25rem .7rem; }
+.asistente-chips button:hover { background: #e7f1ff; }
+.asistente-estado { min-height: 1.1rem; padding: 0 .85rem; font-size: .75rem; color: #0d6efd; }
+.asistente-nota { padding: 0 .85rem .25rem; font-size: .72rem; color: #6c757d; }
+.asistente-entrada { display: flex; gap: .4rem; padding: .25rem .75rem 0; }
+.asistente-entrada input { flex: 1; min-width: 0; border: 1px solid #ced4da; border-radius: 999px; padding: .45rem .9rem; font-size: .9rem; }
+.asistente-entrada button { flex: 0 0 auto; width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%; background: #0d6efd; color: #fff; }
+.asistente-entrada button.asistente-mic { background: #e9ecef; color: #212529; }
+.asistente-entrada button.escuchando { background: #dc3545; color: #fff; animation: asistente-pulso 1s infinite; }
+.asistente-entrada button:disabled { opacity: .55; }
+.asistente-contador { text-align: right; padding: 0 .9rem .35rem; font-size: .68rem; color: #868e96; }
+.asistente-escribiendo span { display: inline-block; width: .4rem; height: .4rem; margin-right: .2rem; border-radius: 50%; background: #adb5bd; animation: asistente-salto 1s infinite; }
+.asistente-escribiendo span:nth-child(2) { animation-delay: .15s; }
+.asistente-escribiendo span:nth-child(3) { animation-delay: .3s; }
+@keyframes asistente-entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes asistente-salto { 50% { transform: translateY(-4px); } }
+@keyframes asistente-pulso { 50% { box-shadow: 0 0 0 7px rgba(220,53,69,.2); } }
+@media (max-width: 575px) { .asistente-panel { right: 0; left: 0; bottom: 0; width: auto; height: 85vh; border-radius: 1rem 1rem 0 0; } }
+@media (prefers-reduced-motion: reduce) { .asistente * { animation: none !important; } }
