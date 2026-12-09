@@ -77,8 +77,26 @@ class ServicioGemini implements ServicioDeIa
             return null;
         }
 
-        $texto = data_get($respuesta->json(), 'candidates.0.content.parts.0.text');
+        return $this->leerTexto($respuesta->json());
+    }
 
-        return is_string($texto) && trim($texto) !== '' ? trim($texto) : null;
+    /**
+     * El texto completo de la respuesta. Gemini puede repartirlo en varias partes (se unen tal cual, sin las de
+     * razonamiento) y si no termina por sí mismo (límite de tokens, filtro de seguridad...) está cortado: no sirve.
+     */
+    private function leerTexto(mixed $datos): ?string
+    {
+        $motivo = data_get($datos, 'candidates.0.finishReason');
+        if ($motivo !== null && $motivo !== 'STOP') {
+            Log::warning('IA: respuesta incompleta (' . $motivo . ').');
+
+            return null;
+        }
+
+        $texto = trim(collect(data_get($datos, 'candidates.0.content.parts', []))
+            ->reject(fn ($parte) => ! empty($parte['thought']))
+            ->pluck('text')->filter(fn ($trozo) => is_string($trozo))->implode(''));
+
+        return $texto === '' ? null : $texto;
     }
 }

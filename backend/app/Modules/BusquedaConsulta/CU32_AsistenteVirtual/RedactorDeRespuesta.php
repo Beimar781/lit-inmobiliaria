@@ -12,6 +12,15 @@ class RedactorDeRespuesta
 {
     private const MAXIMO = 350;
 
+    private const MINIMO = 15;
+
+    /** La oración se cierra (puede seguir un emoji). */
+    private const CIERRE = '/[.!?…:]["”»\')\]]*[\s\p{So}\p{Sk}\x{FE0F}\x{200D}]*$/u';
+
+    /** Formas de voseo habituales: el sistema trata de "tú". Con tilde, así que "pasa" o "mira" no coinciden. */
+    private const VOSEO = '/(?<!\p{L})(vos|sos|tenés|querés|podés|sabés|buscás|necesitás|preferís|mirá|pasá|vení|andá|encontrá|conocé|agendá|'
+        . 'pasame|contame|decime|avisame|escribime|escribinos|contactame|contactanos|visitanos|llamanos|consultanos|fijate|animate|acercate)(?!\p{L})/iu';
+
     private const PUBLICOS = ['titulo', 'precio', 'zona', 'sector', 'tipo', 'operacion', 'dormitorios', 'banos', 'superficie'];
 
     public function __construct(
@@ -31,9 +40,10 @@ class RedactorDeRespuesta
         ];
 
         $texto = $this->ia->redactar(
-            'Eres el asistente virtual de una inmobiliaria de Santa Cruz de la Sierra. Responde en español de Bolivia, de forma cálida, '
-            . 'en máximo 2 frases y 350 caracteres, destacando lo más relevante de las propiedades recibidas. Respeta la situación indicada. '
-            . 'Usa ÚNICAMENTE los datos recibidos: no inventes precios, zonas ni características. Sin enlaces, sin HTML y sin listas.',
+            'Eres el asistente virtual de una inmobiliaria de Santa Cruz de la Sierra. Responde en español neutro, tratando siempre de "tú", '
+            . 'sin voseo (nunca "vos", "tenés", "pasá", "vení") ni modismos argentinos. Tono cordial y breve: máximo 2 o 3 frases completas '
+            . 'y 350 caracteres, destacando lo más relevante de las propiedades recibidas. Respeta la situación indicada. '
+            . 'Usa ÚNICAMENTE los datos recibidos: no inventes propiedades, precios, zonas ni características. Sin enlaces, sin HTML y sin listas.',
             $datos,
         );
 
@@ -49,7 +59,9 @@ class RedactorDeRespuesta
         $texto = preg_replace('/[^\s@]+@[^\s@]+\.[^\s@]+/u', '', $texto);
         $texto = trim(preg_replace('/\s+/u', ' ', str_replace(['**', '*', '`'], '', $texto)));
 
-        if ($texto === '' || mb_strlen($texto) > self::MAXIMO) {
+        // Cortado, demasiado largo o con voseo: no se muestra.
+        if (mb_strlen($texto) < self::MINIMO || mb_strlen($texto) > self::MAXIMO
+            || ! preg_match(self::CIERRE, $texto) || preg_match(self::VOSEO, $texto)) {
             return null;
         }
 

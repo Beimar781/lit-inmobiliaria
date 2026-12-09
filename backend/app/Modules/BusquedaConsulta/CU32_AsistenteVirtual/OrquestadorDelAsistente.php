@@ -47,10 +47,9 @@ class OrquestadorDelAsistente
 
         if ($usarIa && $propiedades !== []) {
             $redactado = $this->redactor->redactar($intencion->tipo, $preferencias, $propiedades, $texto);
-            if ($redactado !== null) {
-                $texto = $redactado;
-                $conIa = true;
-            }
+            // Si la redacción no sirve se muestra la plantilla fija, y la respuesta cuenta como del modo básico.
+            $conIa = $redactado !== null;
+            $texto = $redactado ?? $texto;
         }
 
         $origen = $conIa ? MensajeAsistente::ORIGEN_IA : MensajeAsistente::ORIGEN_BASICO;

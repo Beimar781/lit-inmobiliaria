@@ -157,9 +157,9 @@ class CU32_AsistenteConIaTest extends SistemaTestCase
     public function test_la_redaccion_con_html_o_enlaces_se_sanea(): void
     {
         $this->casa('Equipetrol');
-        $this->ia($this->entender(['intencion' => 'buscar']), '<script>alert(1)</script><b>Linda casa</b> en Equipetrol http://malo.example ver');
+        $this->ia($this->entender(['intencion' => 'buscar']), '<script>alert(1)</script><b>Linda casa</b> en Equipetrol http://malo.example ver.');
 
-        $this->decir('casa')->assertJsonPath('respuesta', 'Linda casa en Equipetrol ver');
+        $this->decir('casa')->assertJsonPath('respuesta', 'Linda casa en Equipetrol ver.');
     }
 
     public static function redaccionesNoConfiables(): array
@@ -180,6 +180,69 @@ class CU32_AsistenteConIaTest extends SistemaTestCase
         $this->ia($this->entender(['intencion' => 'buscar', 'zona' => 'Equipetrol']), $texto);
 
         $this->decir('casa en Equipetrol')->assertJsonPath('respuesta', 'Encontré 1 propiedad(es) que se ajustan a lo que buscas:');
+    }
+
+    public function test_una_respuesta_repartida_en_varias_partes_se_lee_completa(): void
+    {
+        $this->casa('Equipetrol');
+        Http::fakeSequence()->push($this->gemini($this->entender(['intencion' => 'buscar', 'zona' => 'Equipetrol'])))
+            ->push(['candidates' => [['finishReason' => 'STOP', 'content' => ['parts' => [
+                ['text' => 'razonando...', 'thought' => true], ['text' => '¡Hola'], ['text' => '! Tengo una casa en Equipetrol.'],
+            ]]]]]);
+
+        $this->decir('casa en Equipetrol')->assertJson(['origen' => 'IA', 'respuesta' => '¡Hola! Tengo una casa en Equipetrol.']);
+    }
+
+    public static function redaccionesCortadas(): array
+    {
+        return [
+            'límite de tokens' => ['Tengo una casa muy linda en Equipetrol.', 'MAX_TOKENS'],
+            'filtro de seguridad' => ['Tengo una casa muy linda en Equipetrol.', 'SAFETY'],
+            'solo el saludo' => ['¡Hola', 'STOP'],
+            'saludo sin más' => ['¡Hola!', 'STOP'],
+            'sin cierre de oración' => ['¡Hola! Encontré una hermosa casa en', 'STOP'],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('redaccionesCortadas')]
+    public function test_una_respuesta_truncada_cae_al_modo_basico_con_texto_completo(string $texto, string $motivo): void
+    {
+        $this->casa('Equipetrol');
+        Http::fakeSequence()->push($this->gemini($this->entender(['intencion' => 'buscar', 'zona' => 'Equipetrol'])))
+            ->push(['candidates' => [['finishReason' => $motivo, 'content' => ['parts' => [['text' => $texto]]]]]]);
+
+        $this->decir('casa en Equipetrol')
+            ->assertJson(['origen' => 'BASICO', 'respuesta' => 'Encontré 1 propiedad(es) que se ajustan a lo que buscas:']);
+        $this->assertSame('BASICO', MensajeAsistente::where('emisor', 'ASISTENTE')->value('origen'));
+    }
+
+    public static function redaccionesConVoseo(): array
+    {
+        return [
+            ['Tenemos opciones ideales para vos en Equipetrol.'],
+            ['Pasá por nuestra inmobiliaria a conocer la casa.'],
+            ['Si querés, agenda una visita a la casa.'],
+            ['¿Tenés un momento? Mirá esta casa en Equipetrol.'],
+            ['Te va a encantar, pasame tu contacto.'],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('redaccionesConVoseo')]
+    public function test_una_redaccion_con_voseo_se_reemplaza_por_el_modo_basico(string $texto): void
+    {
+        $this->casa('Equipetrol');
+        $this->ia($this->entender(['intencion' => 'buscar', 'zona' => 'Equipetrol']), $texto);
+
+        $this->decir('casa en Equipetrol')
+            ->assertJson(['origen' => 'BASICO', 'respuesta' => 'Encontré 1 propiedad(es) que se ajustan a lo que buscas:']);
+    }
+
+    public function test_el_tuteo_con_emoji_final_se_acepta(): void
+    {
+        $this->casa('Equipetrol');
+        $this->ia($this->entender(['intencion' => 'buscar']), 'Mira, tienes una casa que pasa por Equipetrol. 🏡');
+
+        $this->decir('casa')->assertJsonPath('origen', 'IA');
     }
 
     public function test_al_superar_el_tope_diario_se_usa_el_modo_basico(): void

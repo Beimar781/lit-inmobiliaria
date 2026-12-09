@@ -201,15 +201,14 @@ Las pruebas usan una base temporal en memoria: **no tocan tus datos de PostgreSQ
 
 ## 4. Usuarios de prueba
 
-Contraseña de todos: `Lit2026*`
+Los usuarios de prueba (uno o más por rol) se crean al preparar la base: sus datos de acceso están en el seeder, `backend/database/seeders` (`UsuarioSeeder.php` y `DemoCrmSeeder.php`).
 
-| Rol | Correo | Qué puede hacer |
-|---|---|---|
-| Administrador | jgarcia@inmobiliaria.com | Todo: usuarios, propiedades (incluido el cambio de estado y la baja), **todos** los prospectos del CRM (puede reasignarlos) y **bitácora** |
-| Agente Inmobiliario | mtorrez@inmobiliaria.com | Registrar y modificar propiedades, cambiar el estado de las suyas, registrar clientes interesados y gestionar **sus** prospectos del CRM |
-| Agente Inmobiliario | csuarez@inmobiliaria.com (Carla Suárez) y dvaca@inmobiliaria.com (Diego Vaca) | Igual que el agente anterior. Existen para probar el CRM con varios agentes: cada uno ve solo **sus** prospectos y no puede cambiar el estado de las propiedades de otro |
-| Asistente Administrativo | rjustiniano@inmobiliaria.com | Cobra y devuelve el efectivo de las **reservas**, **registra pagos** de los contratos (efectivo o tarjeta), consulta el **historial de pagos** y emite los **comprobantes** |
-| Cliente | croca@gmail.com | Entra al portal «Mis contratos y pagos». Esta cuenta de prueba no está asociada a ningún cliente del CRM, así que su portal sale vacío. Las cuentas reales de clientes se crean solas (ver la sección 5) |
+| Rol | Qué puede hacer |
+|---|---|
+| Administrador | Todo: usuarios, propiedades (incluido el cambio de estado y la baja), **todos** los prospectos del CRM (puede reasignarlos) y **bitácora** |
+| Agente Inmobiliario | Registrar y modificar propiedades, cambiar el estado de las suyas, registrar clientes interesados y gestionar **sus** prospectos del CRM. Hay varios agentes de prueba: cada uno ve solo **sus** prospectos y no puede cambiar el estado de las propiedades de otro |
+| Asistente Administrativo | Cobra y devuelve el efectivo de las **reservas**, **registra pagos** de los contratos (efectivo o tarjeta), consulta el **historial de pagos** y emite los **comprobantes** |
+| Cliente | Entra al portal «Mis contratos y pagos». Esta cuenta de prueba no está asociada a ningún cliente del CRM, así que su portal sale vacío. Las cuentas reales de clientes se crean solas (ver la sección 5) |
 
 El panel de inicio muestra una tarjeta por módulo (Usuarios, Propiedades, Prospectos CRM, Catálogo, Calendario de visitas, Reservas, Contratos, Registrar pago, Historial de pagos, Reportes, Panel de indicadores, Propietarios, Categorías, Bitácora), solo las que el rol puede usar; se configuran en `backend/config/paquetes.php`, donde cada tarjeta indica a cuál de los 6 paquetes del documento pertenece. El Cliente ve únicamente «Mis contratos y pagos». El número del caso de uso aparece, en gris suave, junto al título de cada pantalla (por ejemplo «Agendar visita (CU14)»).
 
@@ -331,7 +330,7 @@ php artisan migrate
 - `php artisan migrate` solo agrega las tablas/columnas nuevas, **no borra datos**. El Ciclo II agrega las tablas `cliente` e `interes` (CRM); el Ciclo III agrega `visita`, `reserva`, `contrato`, `pago`, `tipopago` y `movimientoreserva`, y dos columnas (`cliente.idusuariocuenta` y las de `reserva`), todo sin tocar lo que ya existía.
 - Para volver a empezar de cero (borra TODOS tus datos locales y recarga los datos compartidos del equipo): `php artisan migrate:fresh --seed`. Si el equipo actualizó los datos compartidos (`database/datos`), ejecútalo también después del `git pull` para recibirlos.
 - `php artisan db:seed` **no** carga los datos compartidos si tu base ya tiene datos (avisa y no toca nada): así no pierdes lo que hiciste.
-- **Datos de prueba del CRM (Ciclo II):** `php artisan db:seed --class=DemoCrmSeeder` agrega 2 agentes más (`csuarez@inmobiliaria.com` y `dvaca@inmobiliaria.com`, clave `Lit2026*`), una propiedad para cada uno y varios prospectos repartidos. Sirve para probar la reasignación de prospectos y que cada agente vea solo lo suyo. **Quien cargó los datos compartidos con `migrate:fresh --seed` ya los tiene**: este comando solo hace falta si tu base se creó antes de esos datos. **No borra ni cambia nada de lo que ya tienes** y se puede ejecutar varias veces.
+- **Datos de prueba del CRM (Ciclo II):** `php artisan db:seed --class=DemoCrmSeeder` agrega 2 agentes más (sus datos de acceso están en el seeder), una propiedad para cada uno y varios prospectos repartidos. Sirve para probar la reasignación de prospectos y que cada agente vea solo lo suyo. **Quien cargó los datos compartidos con `migrate:fresh --seed` ya los tiene**: este comando solo hace falta si tu base se creó antes de esos datos. **No borra ni cambia nada de lo que ya tienes** y se puede ejecutar varias veces.
 - **No uses** `php artisan db:seed --class=PropiedadSeeder`: reemplaza las fotos de las propiedades por las fotos de ejemplo de `database/seeders/imagenes`.
 - Lo que cada uno crea desde el sistema (propiedades, fotos, usuarios, bitácora) queda **solo en su computadora**: las fotos subidas están en `backend/public/uploads`, que Git ignora. Para que el resto del equipo reciba esos datos hay que actualizar los datos compartidos (siguiente punto).
 
@@ -449,7 +448,13 @@ En el **catálogo público** y en la ficha de cada propiedad hay un botón flota
 
 La búsqueda la hace **siempre el sistema**. La IA (Google Gemini) se usa solo para **interpretar** la frase y **redactar** la respuesta: no consulta la base ni recibe datos de propietarios o clientes, y lo que devuelve se valida antes de usarse. **Modo básico:** sin llave, con la IA caída o al llegar al tope del día, el asistente sigue respondiendo con reglas propias y textos fijos.
 
-Límites: mensajes de hasta 300 caracteres y 15 por minuto por conexión. Antes de guardar o de enviar un mensaje a la IA se quitan correos, teléfonos y el nombre que la persona diga de sí misma. `php artisan asistente:depurar` borra las conversaciones sin actividad hace más de 30 días (se ejecuta a mano).
+Límites: mensajes de hasta 300 caracteres y 15 por minuto por conexión. Antes de guardar o de enviar un mensaje a la IA se quitan correos, teléfonos y el nombre que la persona diga de sí misma.
+
+**Depurar conversaciones antiguas.** El comando no está programado: hay que ejecutarlo a mano, por ejemplo **una vez al mes**. Borra las conversaciones (y sus mensajes) sin actividad hace más de 30 días y dice cuántas borró; el plazo está en `backend/config/asistente.php` (`dias_conservacion`). En tu computadora, dentro de `backend`:
+```
+php artisan asistente:depurar
+```
+En Railway se ejecuta el mismo comando en la consola del servicio. Ten en cuenta que el panel de indicadores (CU33) deja de contar las conversaciones borradas.
 
 **Voz:** con Google Chrome o Microsoft Edge y permiso del micrófono se puede dictar la consulta y escuchar la respuesta (mismas condiciones que la voz de la sección 11).
 
