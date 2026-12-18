@@ -4,8 +4,8 @@
 .vale { display: block; overflow: visible; }
 .vale * { transform-box: fill-box; transform-origin: center; }
 .vale [transform] { transform-box: view-box; transform-origin: 0 0; }
-.vale .v-cabeza { transform-box: view-box; transform-origin: 110px 80px; }
-.vale-cara .v-cabeza { transform-box: view-box; transform-origin: 110px 70px; }
+.vale .v-cabeza { transform-box: view-box; transform-origin: 110px 72px; }
+.vale-cara .v-cabeza { transform-box: view-box; transform-origin: 110px 66px; }
 .vale .v-cuerpo { transform-box: view-box; transform-origin: 110px 420px; }
 .vale .v-torso { transform-box: view-box; transform-origin: 110px 200px; }
 .vale .v-brazo-der { transform-box: view-box; transform-origin: 142px 88px; }
@@ -15,7 +15,7 @@
 .v-saco { fill: #1f3a68; }
 .v-manga, .v-puno, .v-dedos, .v-cinta-gafete, .v-costura, .v-pantalon-pliegue, .v-gafete-linea, .v-tablet-linea { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .v-manga { stroke: #1f3a68; stroke-width: 17; }
-.v-puno { stroke: #fff; stroke-width: 15; }
+.v-puno { stroke: #fff; stroke-width: 14; stroke-linecap: butt; }
 .v-blusa { fill: #fff; }
 .v-solapa { fill: #16305c; }
 .v-costura { stroke: #16305c; stroke-width: 1.4; }
@@ -33,20 +33,35 @@
 .v-tablet-pantalla { fill: #0d6efd; }
 .v-tablet-icono { fill: #fff; }
 .v-tablet-linea { stroke: #cfe0ff; stroke-width: 2; }
-.v-cuello { fill: #dda57f; }
-.v-cara, .v-piel { fill: #f0c3a0; }
-.v-dedos { stroke: #f0c3a0; stroke-width: 3.2; }
-.v-cabello { fill: #4a2b1b; }
-.v-flequillo { fill: #5b3522; }
-.v-cejas path { fill: none; stroke: #4a2b1b; stroke-width: 2; stroke-linecap: round; }
-.v-ojo ellipse { fill: #2b1a12; }
+.v-cuello { fill: #dba37e; }
+.v-cara, .v-piel { fill: #efc2a0; }
+.v-oreja { fill: #e3ad88; }
+.v-perla { fill: #f4f1ea; stroke: #cfc9bd; stroke-width: .4; }
+.v-sombra-cuello { fill: #b97f5d; opacity: .3; }
+.v-pomulo { fill: none; stroke: #d99a78; stroke-width: 1.6; stroke-linecap: round; opacity: .28; }
+.v-rubor { fill: #e0867e; opacity: .2; }
+.v-dedos { stroke: #efc2a0; stroke-width: 3.2; }
+.v-mono { fill: #3b2417; }
+.v-mechon { fill: none; stroke: #5a3822; stroke-width: 1.1; stroke-linecap: round; opacity: .8; }
+.v-pelo { fill: #3b2417; }
+.v-flequillo { fill: #4d2f1d; }
+.v-liga { fill: none; stroke: #1f3a68; stroke-width: 1.6; stroke-linecap: round; }
+.v-cejas path { fill: none; stroke: #33200f; stroke-width: 2.1; stroke-linecap: round; }
+.v-esclera { fill: #fbf7f2; }
+.v-iris { fill: #3a2417; }
 .v-brillo { fill: #fff; }
-.v-nariz { fill: none; stroke: #d39a78; stroke-width: 1.4; stroke-linecap: round; }
-.v-mejilla { fill: #f08a7a; opacity: .35; }
-.v-boca-linea { fill: none; stroke: #b5473f; stroke-width: 2.2; stroke-linecap: round; }
+.v-parpado { fill: none; stroke: #2a1a10; stroke-width: 1.5; stroke-linecap: round; }
+.v-lente { fill: rgba(255,255,255,.14); stroke: #243049; stroke-width: 1.25; }
+.v-montura { fill: none; stroke: #243049; stroke-width: 1.25; stroke-linecap: round; }
+.v-reflejo { fill: none; stroke: #fff; stroke-width: 1; stroke-linecap: round; opacity: .75; }
+.v-nariz { fill: none; stroke: #c98d6b; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+.v-labio-sup { fill: #8e2a45; }
+.v-labio-inf { fill: #b2405c; }
+.v-boca-linea { fill: none; stroke: #6d1d33; stroke-width: .9; stroke-linecap: round; }
+.v-labio-contorno { fill: none; stroke: #8e2a45; stroke-width: 1.2; stroke-linecap: round; }
+.v-boca-hueco { fill: #6d1d33; }
+.v-dientes { fill: #fbf7f2; }
 .v-boca-triste, .v-boca-abierta { opacity: 0; }
-.v-boca-hueco { fill: #8f2f35; }
-.v-lengua { fill: #d9606a; }
 
 .vale-animada .v-cabeza, .vale-animada .v-ojos, .vale-animada .v-cejas, .vale-animada .v-cejas path { transition: transform .3s ease; }
 .vale-animada .v-ojo { transition: transform .08s ease; }
@@ -64,9 +79,9 @@
 .asistente[data-estado="saludo"] .vale-animada .v-cejas { transform: translateY(-1.5px); }
 .asistente[data-estado="saludo"] .vale-animada .v-cabeza { transform: rotate(3deg); }
 /* Pensando: inclina la cabeza, mira hacia arriba y lleva la mano junto al mentón */
-.asistente[data-estado="pensando"] .vale-animada .v-brazo-der { transform: scaleY(.6); }
-.asistente[data-estado="pensando"] .vale-animada .v-antebrazo-der { transform: translate(-3.2px, -28px) rotate(171deg); }
-.asistente[data-estado="pensando"] .vale-animada .v-ojos { transform: translate(2.2px, -2.8px); }
+.asistente[data-estado="pensando"] .vale-animada .v-brazo-der { transform: rotate(-2.6deg) scaleY(.75); }
+.asistente[data-estado="pensando"] .vale-animada .v-antebrazo-der { transform: translate(2.5px, -17.5px) rotate(164deg); }
+.asistente[data-estado="pensando"] .vale-animada .v-ojos { transform: translate(1.4px, -1.6px); }
 .asistente[data-estado="pensando"] .vale-animada .v-cejas { transform: translateY(-2px); }
 .asistente[data-estado="pensando"] .vale-animada .v-cabeza { transform: rotate(-5deg); }
 /* Hablando: la boca se abre y se cierra y la mano hace un gesto suave */
@@ -84,16 +99,16 @@
 /* Error: gesto de disculpa (encoge los hombros, palma abierta, ojos y cejas tristes) */
 .asistente[data-estado="error"] .vale-animada .v-boca-sonrisa { opacity: 0; }
 .asistente[data-estado="error"] .vale-animada .v-boca-triste { opacity: 1; }
-.asistente[data-estado="error"] .vale-animada .v-cejas path:nth-child(1) { transform: rotate(-12deg) translateY(-1px); }
-.asistente[data-estado="error"] .vale-animada .v-cejas path:nth-child(2) { transform: rotate(12deg) translateY(-1px); }
-.asistente[data-estado="error"] .vale-animada .v-ojos { transform: translateY(1.2px); }
+.asistente[data-estado="error"] .vale-animada .v-cejas path:nth-child(1) { transform: rotate(-6deg) translateY(-.6px); }
+.asistente[data-estado="error"] .vale-animada .v-cejas path:nth-child(2) { transform: rotate(6deg) translateY(-.6px); }
+.asistente[data-estado="error"] .vale-animada .v-ojos { transform: translateY(.6px); }
 .asistente[data-estado="error"] .vale-animada .v-cabeza { transform: rotate(4deg) translateY(1px); }
 .asistente[data-estado="error"] .vale-animada .v-torso { transform: translateY(-3px); }
 .asistente[data-estado="error"] .vale-animada .v-antebrazo-der { transform: rotate(-133deg); }
 
 /* ---------- Vale de pie (colapsada) ---------- */
-.asistente { --vale-alto: 250px; --vale-ancho: 125px; --vale-margen: 1rem; }
-.vale-figura { position: fixed; right: calc(var(--vale-margen) + env(safe-area-inset-right, 0px)); bottom: env(safe-area-inset-bottom, 0px); z-index: 1040;
+.asistente { --vale-alto: 256px; --vale-ancho: 123px; --vale-margen: 1rem; --vale-suelo: .6rem; }
+.vale-figura { position: fixed; right: calc(var(--vale-margen) + env(safe-area-inset-right, 0px)); bottom: calc(var(--vale-suelo) + env(safe-area-inset-bottom, 0px)); z-index: 1040;
     width: var(--vale-ancho); height: var(--vale-alto); }
 .asistente-boton { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .2s ease; border-radius: 1rem; }
 .asistente-boton:hover { transform: translateY(-3px); }
@@ -109,7 +124,7 @@
 .asistente.vale-oculta .vale-figura, .asistente.vale-oculta .vale-pestana, .asistente.vale-oculta .asistente-panel { display: none !important; }
 
 /* Globo pequeño "¡Hola! ¿Buscas propiedad?" junto a la cabeza de Vale */
-.vale-pestana { position: fixed; right: calc(var(--vale-margen) + var(--vale-ancho) + 14px + env(safe-area-inset-right, 0px)); bottom: calc(var(--vale-alto) - 80px); z-index: 1040;
+.vale-pestana { position: fixed; right: calc(var(--vale-margen) + var(--vale-ancho) + 14px + env(safe-area-inset-right, 0px)); bottom: calc(var(--vale-alto) - 74px); z-index: 1040;
     display: flex; align-items: center; gap: .35rem; max-width: 14rem; padding: .55rem .5rem .55rem .9rem; border: 1px solid #c5d3ea; border-radius: 1.2rem; background: #fff; color: #212529;
     font-size: .88rem; font-weight: 600; box-shadow: 0 .5rem 1.5rem rgba(31,58,104,.22); animation: vale-pestana .35s ease-out; }
 .vale-pestana::before { content: ""; position: absolute; right: -8px; top: 50%; width: 14px; height: 14px; background: #fff; border-top: 1px solid #c5d3ea; border-right: 1px solid #c5d3ea;
@@ -121,7 +136,7 @@
 .asistente-panel { position: fixed; right: calc(var(--vale-margen) + var(--vale-ancho) + 18px + env(safe-area-inset-right, 0px)); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 1045;
     display: flex; flex-direction: column; width: 400px; height: 580px; max-height: calc(100vh - 2rem); background: #fff; border: 1px solid #c5d3ea; border-radius: 1.6rem;
     box-shadow: 0 1rem 3rem rgba(31,58,104,.28); animation: asistente-entra .25s ease-out; }
-.asistente-panel::after { content: ""; position: absolute; right: -11px; bottom: calc(var(--vale-alto) - 120px); width: 20px; height: 20px; background: #f8f9fa;
+.asistente-panel::after { content: ""; position: absolute; right: -11px; bottom: calc(var(--vale-alto) - 56px); width: 20px; height: 20px; background: #f8f9fa;
     border-top: 1px solid #c5d3ea; border-right: 1px solid #c5d3ea; border-top-right-radius: 5px; transform: rotate(45deg); }
 .asistente-panel[hidden], .asistente [hidden] { display: none !important; }
 .asistente-cabecera { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .7rem .9rem; background: linear-gradient(135deg, #1f3a68, #2c5aa0); color: #fff; border-radius: calc(1.6rem - 1px) calc(1.6rem - 1px) 0 0; }
@@ -185,8 +200,8 @@
 
 /* Celular: Vale más pequeña (de la cintura para arriba) y el globo casi a todo el ancho, encima de ella */
 @media (max-width: 575px) {
-    .asistente { --vale-alto: 132px; --vale-ancho: 88px; --vale-margen: .5rem; }
-    .vale-figura { overflow: hidden; }
+    .asistente { --vale-alto: 132px; --vale-ancho: 88px; --vale-margen: .5rem; --vale-suelo: 0px; }
+    .vale-figura { clip-path: inset(-24px -24px 0 -24px); }
     .asistente-boton .vale { width: 100%; height: auto; }
     .vale-pestana { right: calc(var(--vale-margen) + var(--vale-ancho) + 8px + env(safe-area-inset-right, 0px)); bottom: calc(var(--vale-alto) - 64px); max-width: calc(100vw - var(--vale-ancho) - 2rem); font-size: .8rem; }
     .asistente-panel { right: .5rem; left: .5rem; width: auto; bottom: calc(var(--vale-alto) + 14px + env(safe-area-inset-bottom, 0px)); height: calc(100dvh - var(--vale-alto) - 2.4rem); max-height: none; }

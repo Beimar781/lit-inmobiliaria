@@ -99,6 +99,11 @@ class CU32_InterfazAsistenteTest extends SistemaTestCase
             $this->assertStringContainsString('class="' . $grupo . '"', $html, "falta el grupo {$grupo}");
         }
 
+        // Imagen ejecutiva: lentes rectangulares y moño alto (también en la carita del chat).
+        foreach (['v-lentes', 'v-mono', 'v-flequillo'] as $parte) {
+            $this->assertStringContainsString('class="' . $parte . '"', $html, "falta {$parte}");
+        }
+
         // Vale de pie, controles del chat en el globo, minimizar, ocultar y volver a llamarla.
         foreach (['asistente-figura', 'asistente-abrir', 'asistente-panel', 'asistente-cerrar', 'asistente-ocultar', 'asistente-ocultar-vale', 'asistente-llamar',
             'asistente-nueva', 'asistente-microfono', 'asistente-enviar', 'asistente-texto', 'asistente-mensajes', 'asistente-chips'] as $id) {

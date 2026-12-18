@@ -2,10 +2,10 @@
 {{-- CU32: Vale, la asesora virtual (dibujo propio en SVG, sin imágenes ni librerías). Sus gestos se cambian con CSS según data-estado de #asistente.
      Cuerpo completo: v-cuerpo > v-piernas + v-torso (blazer, gafete, v-brazo-izq con la tablet, v-brazo-der y v-cabeza). Con :cara="true" solo el rostro (mensajes). --}}
 @if ($cara)
-<svg {{ $attributes->merge(['class' => 'vale vale-cara']) }} viewBox="66 -3 88 84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vale, asesora virtual de LIT Inmobiliaria" focusable="false">
+<svg {{ $attributes->merge(['class' => 'vale vale-cara']) }} viewBox="68 -10 84 84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vale, asesora virtual de LIT Inmobiliaria" focusable="false">
     <title>Vale, asesora virtual de LIT Inmobiliaria</title>
-    <circle class="v-fondo" cx="110" cy="40" r="60"/>
-    <g class="v-torso"><path class="v-saco" d="M56 90 C60 70 84 62 110 62 C136 62 160 70 164 90 Z"/></g>
+    <circle class="v-fondo" cx="110" cy="32" r="52"/>
+    <g class="v-torso"><rect class="v-cuello" x="102" y="56" width="16" height="20" rx="6"/><path class="v-saco" d="M60 86 C66 68 88 66 110 66 C132 66 154 68 160 86 Z"/><path class="v-blusa" d="M101 67 L110 84 L119 67 Z"/></g>
     @include('busquedaconsulta::CU32_AsistenteVirtual.vale-cabeza')
 </svg>
 @else
@@ -62,17 +62,18 @@
             <g class="v-brazo-der">
                 <path class="v-manga" d="M142 90 L150 158"/>
             </g>
-            <g class="v-antebrazo-der">
-                <path class="v-manga" d="M150 158 L152 212"/>
-                <path class="v-puno" d="M151 205 L152 214"/>
-                <g class="v-mano-der">
-                    <path class="v-dedos" d="M147 228 L146 242 M151 229 L151 244 M155 229 L156 243 M158 226 L161 238"/>
-                    <ellipse class="v-piel" cx="152" cy="226" rx="7" ry="9"/>
-                    <ellipse class="v-piel" cx="145" cy="222" rx="2.6" ry="5.5" transform="rotate(20 145 222)"/>
-                </g>
-            </g>
-
             @include('busquedaconsulta::CU32_AsistenteVirtual.vale-cabeza')
+
+            {{-- El antebrazo y la mano se dibujan después de la cabeza para poder llegar a la mejilla al pensar. La mano va debajo del puño: sin hueco. --}}
+            <g class="v-antebrazo-der">
+                <g class="v-mano-der">
+                    <path class="v-dedos" d="M147 230 L146 244 M151 231 L151 246 M155 231 L156 245 M158 228 L161 240"/>
+                    <ellipse class="v-piel" cx="152" cy="225" rx="7.2" ry="10"/>
+                    <path class="v-piel" d="M146 222 C142 224 141 229 144 232 C146 230 147 227 148 224 Z"/>
+                </g>
+                <path class="v-manga" d="M150 158 L151.8 203"/>
+                <path class="v-puno" d="M151.8 209 L152 217"/>
+            </g>
         </g>
     </g>
 </svg>
