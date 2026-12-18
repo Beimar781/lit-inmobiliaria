@@ -99,8 +99,8 @@ class CU32_InterfazAsistenteTest extends SistemaTestCase
             $this->assertStringContainsString('class="' . $grupo . '"', $html, "falta el grupo {$grupo}");
         }
 
-        // Imagen ejecutiva: lentes rectangulares y moño alto (también en la carita del chat).
-        foreach (['v-lentes', 'v-mono', 'v-flequillo'] as $parte) {
+        // Imagen elegante: melena y recogido, lentes opcionales (v-con-lentes), falda lápiz con medias y tacones.
+        foreach (['v-lentes', 'v-mono', 'v-melena', 'v-falda', 'v-media'] as $parte) {
             $this->assertStringContainsString('class="' . $parte . '"', $html, "falta {$parte}");
         }
 
