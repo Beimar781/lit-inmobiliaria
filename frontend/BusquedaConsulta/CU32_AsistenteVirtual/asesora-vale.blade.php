@@ -6,6 +6,7 @@
 @else
 <svg {{ $attributes->merge(['class' => 'vale']) }} viewBox="0 0 220 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vale, asesora virtual de LIT Inmobiliaria" focusable="false">
     <title>Vale, asesora virtual de LIT Inmobiliaria</title>
+    <defs><radialGradient id="v-piel-boca"><stop offset="0" stop-color="#fecf9e"/><stop offset=".86" stop-color="#fecf9e"/><stop offset="1" stop-color="#fecf9e" stop-opacity="0"/></radialGradient><radialGradient id="v-rubor-grad"><stop offset="0" stop-color="#f08a80" stop-opacity=".32"/><stop offset="1" stop-color="#f08a80" stop-opacity="0"/></radialGradient></defs>
     <ellipse class="v-sombra" cx="110" cy="425" rx="52" ry="5"/>
 
     <g class="v-cuerpo">
@@ -71,7 +72,15 @@
                 <image class="v-pelo-frente" href="{{ asset('img/vale-pelo.png') }}" x="70.9" y="2.9" width="84.2" height="114.7" preserveAspectRatio="none"/>
                 <g class="v-parpado-ojo"><ellipse cx="100.4" cy="45.3" rx="4.9" ry="3.4"/><path d="M95.6 45.8 Q100.4 47.6 105.2 45.8"/></g>
                 <g class="v-parpado-ojo"><ellipse cx="119.7" cy="45.3" rx="4.9" ry="3.4"/><path d="M114.9 45.8 Q119.7 47.6 124.5 45.8"/></g>
-                <ellipse class="v-boca-abierta" cx="110" cy="60.9" rx="3.6" ry="1.9"/>
+                <g class="v-sonrisa" transform="translate(0 1.7)">
+                    <ellipse class="v-parche-boca" cx="110" cy="58" rx="7.6" ry="5.6" fill="url(#v-piel-boca)"/>
+                    <ellipse class="v-rubor-sonrisa" cx="101.4" cy="55.4" rx="4.4" ry="3.4" fill="url(#v-rubor-grad)"/>
+                    <ellipse class="v-rubor-sonrisa" cx="118.6" cy="55.4" rx="4.4" ry="3.4" fill="url(#v-rubor-grad)"/>
+                    <path class="v-labio-inf" d="M104.6 56.8 C106.6 57.8 113.4 57.8 115.4 56.8 C114.2 59.6 112 60.3 110 60.3 C108 60.3 105.8 59.6 104.6 56.8 Z"/>
+                    <path class="v-labio-sup" d="M103.8 56.6 C105.4 55.4 107.8 54.8 110 55.7 C112.2 54.8 114.6 55.4 116.2 56.6 C114 58.2 106 58.2 103.8 56.6 Z"/>
+                    <path class="v-labio-linea" d="M103.8 56.6 C106 58.2 114 58.2 116.2 56.6"/>
+                </g>
+                <ellipse class="v-boca-abierta" cx="110" cy="59.7" rx="3.4" ry="1.8"/>
             </g>
 
             {{-- El antebrazo y la mano se dibujan después de la cabeza para poder llegar a la mejilla al pensar. La mano va debajo del puño: sin hueco. --}}

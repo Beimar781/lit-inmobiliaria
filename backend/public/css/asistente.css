@@ -43,6 +43,11 @@
 .v-parpado-ojo { opacity: 0; transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(.1); }
 .v-parpado-ojo ellipse { fill: #fbc998; }
 .v-parpado-ojo path { fill: none; stroke: #2a1512; stroke-width: .8; stroke-linecap: round; }
+.v-labio-sup { fill: #df5b66; }
+.v-labio-inf { fill: #ec7580; }
+.v-labio-linea { fill: none; stroke: #b9434f; stroke-width: .4; stroke-linecap: round; opacity: .75; }
+.vale-animada .v-sonrisa { transition: opacity .2s ease; }
+.asistente[data-estado="error"] .vale-animada .v-sonrisa { opacity: 0; }
 .v-boca-abierta { fill: #9a2f46; opacity: 0; transform-box: fill-box; transform-origin: 50% 20%; }
 .vale-animada .v-cab { transition: transform .3s ease; }
 .vale-animada .v-brazo-der, .vale-animada .v-antebrazo-der, .vale-animada .v-antebrazo-izq, .vale-animada .v-torso { transition: transform .45s ease; }
