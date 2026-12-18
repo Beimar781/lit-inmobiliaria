@@ -71,5 +71,28 @@
         document.getElementById('asistente-pestana-cerrar').addEventListener('click', function () { ocultarPestana(true); });
     }
 
-    window.LitVale = { poner: poner, saludar: saludar, sincronizar: sincronizar, pulso: pulso, ocultarPestana: ocultarPestana, estado: function () { return actual; } };
+    // Ocultar a Vale por completo (queda una pestañita "Vale" para volver a llamarla); se recuerda durante la sesión.
+    var llamar = document.getElementById('asistente-llamar');
+    function ocultarVale(si) {
+        raiz.classList.toggle('vale-oculta', si);
+        if (llamar) { llamar.hidden = !si; }
+        if (si) {
+            ocultarPestana(true);
+            var minimizar = document.getElementById('asistente-cerrar');
+            var panel = document.getElementById('asistente-panel');
+            if (panel && !panel.hidden && minimizar) { minimizar.click(); }
+            guardar('vale_oculta');
+            return;
+        }
+        try { sessionStorage.removeItem('vale_oculta'); } catch (e) {}
+        poner('saludo', 2800);
+    }
+    ['asistente-ocultar', 'asistente-ocultar-vale'].forEach(function (id) {
+        var boton = document.getElementById(id);
+        if (boton) { boton.addEventListener('click', function () { ocultarVale(true); }); }
+    });
+    if (llamar) { llamar.addEventListener('click', function () { ocultarVale(false); var abrir = document.getElementById('asistente-abrir'); if (abrir) { abrir.focus(); } }); }
+    if (guardado('vale_oculta')) { ocultarVale(true); }
+
+    window.LitVale = { ocultar: ocultarVale, poner: poner, saludar: saludar, sincronizar: sincronizar, pulso: pulso, ocultarPestana: ocultarPestana, estado: function () { return actual; } };
 })();
