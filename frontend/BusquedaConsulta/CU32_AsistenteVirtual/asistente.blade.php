@@ -1,28 +1,39 @@
-{{-- CU32: asistente virtual flotante (solo en las páginas públicas del catálogo). El comportamiento está en public/js/asistente.js --}}
+{{-- CU32: Vale, la asesora virtual (chat flotante, solo en las páginas públicas del catálogo). El comportamiento está en public/js/asistente.js y public/js/vale.js --}}
 @php($version = fn (string $archivo) => asset($archivo) . '?v=' . (@filemtime(base_path('public/' . $archivo)) ?: '1'))
 
-<div id="asistente" class="asistente"
+<div id="asistente" class="asistente" data-estado="reposo"
      data-url-mensaje="{{ route('asistente.mensaje') }}"
      data-url-conversacion="{{ route('asistente.conversacion') }}"
      data-url-reiniciar="{{ route('asistente.reiniciar') }}"
      data-csrf="{{ csrf_token() }}">
 
-    <button type="button" class="asistente-boton" id="asistente-abrir" aria-label="Abrir el asistente virtual" aria-expanded="false" aria-controls="asistente-panel">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
-        <span>Asistente</span>
+    <div class="vale-pestana" id="asistente-pestana" role="status" hidden>
+        <span>¡Hola! ¿Buscas propiedad?</span>
+        <button type="button" id="asistente-pestana-cerrar" aria-label="Cerrar el aviso">&times;</button>
+    </div>
+
+    <button type="button" class="asistente-boton" id="asistente-abrir" aria-label="Abrir chat con Vale" aria-expanded="false" aria-controls="asistente-panel">
+        <x-asesora-vale class="vale-animada" />
+        <span class="asistente-boton-punto" aria-hidden="true"></span>
     </button>
 
     <section class="asistente-panel" id="asistente-panel" role="dialog" aria-labelledby="asistente-titulo" hidden>
         <header class="asistente-cabecera">
-            <div>
-                <strong id="asistente-titulo">Asistente LIT</strong> <span class="cu-etiqueta">(CU32)</span>
-                <div class="asistente-linea"><span class="asistente-punto" aria-hidden="true"></span> en línea</div>
+            <div class="asistente-identidad">
+                <div class="vale-marco">
+                    <x-asesora-vale class="vale-animada" />
+                    <span class="vale-onda" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                </div>
+                <div>
+                    <strong id="asistente-titulo">Vale · Asesora virtual</strong> <span class="cu-etiqueta">(CU32)</span>
+                    <div class="asistente-linea"><span class="asistente-punto" aria-hidden="true"></span> <span id="asistente-linea-texto">en línea</span></div>
+                </div>
             </div>
             <div class="asistente-acciones">
                 <button type="button" id="asistente-nueva" title="Nueva conversación" aria-label="Nueva conversación">&#8635;</button>
                 <button type="button" id="asistente-leer" title="Leer en voz alta" aria-label="Leer en voz alta" aria-pressed="false" hidden>&#128263;</button>
                 <button type="button" id="asistente-detener" title="Detener la lectura" aria-label="Detener la lectura" hidden>&#9209;</button>
-                <button type="button" id="asistente-cerrar" title="Cerrar" aria-label="Cerrar el asistente">&times;</button>
+                <button type="button" id="asistente-cerrar" title="Cerrar" aria-label="Cerrar el chat con Vale">&times;</button>
             </div>
         </header>
 
@@ -39,6 +50,9 @@
         </form>
         <div class="asistente-contador"><span id="asistente-contador">0</span>/300</div>
     </section>
+
+    {{-- Rostro pequeño que se copia junto a cada mensaje de Vale --}}
+    <template id="asistente-mini"><x-asesora-vale class="vale-mini" /></template>
 </div>
 
 @push('estilos')
@@ -46,5 +60,6 @@
 @endpush
 @push('scripts')
     <script src="{{ $version('js/voz.js') }}"></script>
+    <script src="{{ $version('js/vale.js') }}"></script>
     <script src="{{ $version('js/asistente.js') }}"></script>
 @endpush

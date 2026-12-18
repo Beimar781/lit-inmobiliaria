@@ -46,7 +46,8 @@ class CU33_PanelIndicadoresTest extends SistemaTestCase
         foreach ([[$this->ana, 'Alquiler', Propiedad::ALQUILADO, 500, '2026-12-01', '2027-01-05'], [$this->beto, 'Venta', Propiedad::VENDIDO, 1000, '2026-12-10', null]] as $i => [$agente, $tipo, $estado, $monto, $inicio, $fin]) {
             $this->propiedad(['sector' => 'Sirari'], $agente);
             $cerrada = $this->propiedad(['estadopropiedad' => $estado, 'tipopropiedad' => $tipo, 'sector' => 'Centro'], $agente);
-            $cliente = Cliente::create(['nombre' => "Cliente {$i}", 'email' => "c{$i}@t.com", 'telefono' => '70000001', 'idusuario' => $agente->idusuario, 'estadoseguimiento' => Cliente::NUEVO]);
+            $cliente = (new Cliente)->forceFill(['nombre' => "Cliente {$i}", 'email' => "c{$i}@t.com", 'telefono' => '70000001', 'idusuario' => $agente->idusuario, 'estadoseguimiento' => Cliente::NUEVO, 'fecharegistro' => now()]);
+            $cliente->save();
             $contrato = Contrato::create(['idpropiedad' => $cerrada->idpropiedad, 'idcliente' => $cliente->idcliente, 'idusuario' => $this->admin->idusuario,
                 'tipocontrato' => $tipo, 'monto' => 5000, 'fechainicio' => $inicio, 'fechafin' => $fin, 'estado' => Contrato::VIGENTE]);
             $this->pago($contrato, $monto, "{$inicio} 11:00:00", "CP-{$i}");
