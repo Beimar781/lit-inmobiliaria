@@ -11,6 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
+    // Autorización de los canales privados del panel de indicadores (CU33): POST /broadcasting/auth.
+    ->withBroadcasting(__DIR__.'/../routes/channels.php', ['middleware' => ['web', 'auth']])
     ->withMiddleware(function (Middleware $middleware): void {
         // Railway entrega el tráfico por un proxy HTTPS: se confía en él para generar URLs https y ver la IP real.
         $middleware->trustProxies(at: '*');

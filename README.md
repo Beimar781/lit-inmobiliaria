@@ -475,7 +475,9 @@ Menú Panel → **Panel de indicadores** (`/indicadores`): cifras y gráficos de
 | Agente | Solo lo suyo: contratos, prospectos, visitas, propiedades y calificación (sin ingresos) |
 | Asistente | Ingresos, contratos nuevos y contratos por vencer |
 
-Las cifras se guardan 60 segundos. **Modo presentación:** pantalla completa con las cifras grandes, se actualiza sola cada minuto y se sale con **Esc**. Los gráficos usan Chart.js, incluido en el proyecto (`backend/public/vendor/chartjs`).
+Las cifras se guardan 60 segundos (se descartan al instante cuando algo cambia). **Modo presentación:** pantalla completa con las cifras grandes y se sale con **Esc**. Los gráficos usan Chart.js, incluido en el proyecto (`backend/public/vendor/chartjs`).
+
+**Tiempo real (Laravel Reverb).** Cuando alguien registra un pago, contrato, visita, etc., el panel se actualiza solo y muestra "En vivo" (o "Reconectando…"). El servidor solo avisa el tipo de cambio por canales privados según el rol (sin cifras); el navegador vuelve a pedir las cifras con sus permisos. Necesita un servicio Reverb (`php artisan reverb:start`) y las variables `REVERB_*` de `backend/.env.example`; sin ellas el panel funciona igual con el botón **Actualizar**.
 
 **Datos ficticios del Ciclo V** (para ver el panel y el asistente con contenido), dentro de `backend`:
 

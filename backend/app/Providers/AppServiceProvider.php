@@ -43,6 +43,12 @@ class AppServiceProvider extends ServiceProvider
         // La bitácora escucha inicios/cierres de sesión y cambios de contraseña.
         BitacoraService::escuchar();
 
+        // CU33: cualquier cambio que alimente el panel de indicadores avisa en tiempo real (y limpia su caché).
+        foreach ([\App\Models\Pago::class, \App\Models\Contrato::class, \App\Models\Propiedad::class, \App\Models\Visita::class, \App\Models\Cliente::class,
+            \App\Models\Interes::class, \App\Models\Resena::class, \App\Models\Conversacion::class, \App\Models\MensajeAsistente::class] as $modelo) {
+            $modelo::observe(\App\Observers\IndicadoresObserver::class);
+        }
+
         // Correo real en producción (MAIL_MAILER=brevo): envío por la API web de Brevo.
         Mail::extend('brevo', fn (array $config) => new BrevoTransport(config('services.brevo.key')));
 
