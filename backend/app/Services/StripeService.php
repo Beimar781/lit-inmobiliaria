@@ -65,7 +65,7 @@ class StripeService
      * en su moneda); la API anterior (sesiones creadas antes del 2025-03-31) deja la sesión en la moneda del cliente y agrega
      * currency_conversion (con los dólares y el tipo de cambio). Se devuelven ambos tal cual para que PagoConTarjeta los lea.
      *
-     * @return array{id: string, payment_status: string, payment_intent: ?string, amount_total: ?int, currency: ?string, client_reference_id: ?string, metadata: array, currency_conversion: ?array, presentment_details: ?array}
+     * @return array{id: string, status: ?string, payment_status: string, payment_intent: ?string, amount_total: ?int, currency: ?string, client_reference_id: ?string, metadata: array, currency_conversion: ?array, presentment_details: ?array}
      */
     public function obtenerSesion(string $id): array
     {
@@ -74,6 +74,7 @@ class StripeService
 
         return [
             'id' => $sesion->id,
+            'status' => $sesion->status ? (string) $sesion->status : null,
             'payment_status' => (string) $sesion->payment_status,
             'payment_intent' => $sesion->payment_intent ? (string) $sesion->payment_intent : null,
             'amount_total' => $sesion->amount_total,

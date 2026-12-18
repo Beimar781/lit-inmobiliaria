@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 
 /**
  * Webhook de Stripe (POST /stripe/webhook): sin sesión ni token CSRF; su seguridad es la FIRMA del mensaje (STRIPE_WEBHOOK_SECRET).
- * Atiende checkout.session.completed con la misma función idempotente que la página de éxito, así que recibirlo dos veces
+ * Atiende checkout.session.expired (pasa el pago pendiente a EXPIRADO) y checkout.session.completed con la misma función idempotente que la página de éxito, así que recibirlo dos veces
  * (o después de que el cliente ya volvió a la página de éxito) no duplica el pago ni el comprobante.
  */
 class StripeWebhookController extends Controller
@@ -25,7 +25,9 @@ class StripeWebhookController extends Controller
             return response()->json(['error' => 'Firma no válida.'], 400);
         }
 
-        if (($evento['type'] ?? null) === 'checkout.session.completed') {
+        $tipo = $evento['type'] ?? null;
+
+        if (in_array($tipo, ['checkout.session.completed', 'checkout.session.expired'], true)) {
             $sesion = $evento['data']['object'] ?? [];
 
             $pago = Pago::query()
@@ -37,7 +39,10 @@ class StripeWebhookController extends Controller
                 ->first();
 
             // Un pago que no es de este sistema se ignora (Stripe espera igual un 200).
-            if ($pago) {
+            if ($pago && $tipo === 'checkout.session.expired') {
+                // El checkout venció sin pagarse: el intento queda EXPIRADO (no es deuda ni ingreso). Si ya estaba pagado, no se toca.
+                $tarjeta->expirar($pago);
+            } elseif ($pago) {
                 $tarjeta->confirmar($pago, [
                     'id' => $sesion['id'] ?? null,
                     'payment_status' => $sesion['payment_status'] ?? null,

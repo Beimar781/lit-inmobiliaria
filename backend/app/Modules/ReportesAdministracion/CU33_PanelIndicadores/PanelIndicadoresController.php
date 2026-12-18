@@ -32,6 +32,7 @@ class PanelIndicadoresController extends Controller
                 ? Usuario::whereHas('rol', fn ($r) => $r->where('nombre', Rol::AGENTE))->orderBy('nombre')->pluck('nombre', 'idusuario')
                 : null,
             'enlaces' => EnlacesDeIndicadores::para($request->user(), $periodo, $agente),
+            'tiempoReal' => TiempoRealDeIndicadores::para($request->user()),
             'verContratos' => $request->user()->tieneRol(Rol::ADMINISTRADOR, Rol::AGENTE),
         ]);
     }

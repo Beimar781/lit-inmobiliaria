@@ -3,7 +3,7 @@
 @section('titulo', 'Registrar pago - LIT Inmobiliaria')
 
 @php($formato = fn ($valor) => number_format((float) $valor, 2, '.', ','))
-@php($coloresPago = ['PAGADO' => 'success', 'PENDIENTE' => 'warning', 'ANULADO' => 'secondary'])
+@php($coloresPago = ['PAGADO' => 'success', 'PENDIENTE' => 'warning', 'ANULADO' => 'secondary', 'EXPIRADO' => 'secondary'])
 
 @section('contenido')
 <h1 class="h3 mb-3">Registrar pago <span class="cu-etiqueta">(CU28)</span></h1>

@@ -1,0 +1,4 @@
+echo.min.js: laravel-echo 2.6.3 + pusher-js 8.6.0 (ambos licencia MIT) empaquetados en un solo archivo con esbuild
+(entrada: import Echo from 'laravel-echo'; import Pusher from 'pusher-js'; window.Echo = Echo; window.Pusher = Pusher;).
+Se sirve desde el propio dominio (sin CDN), igual que bootstrap, chartjs y leaflet. Lo usa el panel de indicadores (CU33)
+para recibir avisos de Laravel Reverb.

@@ -1,9 +1,10 @@
 FROM php:8.3-cli-bookworm
 
+# pcntl: Laravel Reverb (servicio de tiempo real) lo necesita para las señales (SIGINT); sin él reverb:start falla con "Undefined constant SIGINT".
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git unzip libpq-dev libzip-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
  && docker-php-ext-configure gd --with-freetype --with-jpeg \
- && docker-php-ext-install -j"$(nproc)" pdo_pgsql pgsql gd zip \
+ && docker-php-ext-install -j"$(nproc)" pdo_pgsql pgsql gd zip pcntl \
  && rm -rf /var/lib/apt/lists/*
 
 # Las fotos de las propiedades pesan más que el límite por defecto de PHP.

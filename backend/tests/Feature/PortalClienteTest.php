@@ -89,6 +89,7 @@ class PortalClienteTest extends SistemaTestCase
         $contrato = $this->contrato($cliente);
         $pagado = $this->pago($contrato, 300, Pago::PAGADO, 'CP-2026-000001');
         $pendiente = $this->pago($contrato, 50, Pago::PENDIENTE, null, Pago::TARJETA);
+        $pendiente->update(['fechapago' => now()]); // recién iniciado: un pendiente con más de 24 h se marcaría como expirado
 
         $this->actingAs($cuenta)->get(route('portal.contrato', $contrato))
             ->assertOk()

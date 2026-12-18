@@ -3,7 +3,7 @@
 @section('titulo', 'Contrato ' . $contrato->idcontrato . ' - Mis contratos y pagos')
 
 @php($colores = ['VIGENTE' => 'success', 'FINALIZADO' => 'secondary', 'RESCINDIDO' => 'danger'])
-@php($coloresPago = ['PAGADO' => 'success', 'PENDIENTE' => 'warning', 'ANULADO' => 'secondary'])
+@php($coloresPago = ['PAGADO' => 'success', 'PENDIENTE' => 'warning', 'ANULADO' => 'secondary', 'EXPIRADO' => 'secondary'])
 @php($formato = fn ($valor) => number_format((float) $valor, 2, '.', ','))
 
 @section('contenido')
@@ -46,7 +46,9 @@
         <div class="card shadow-sm">
             <div class="card-body">
                 <h2 class="h5">Mis pagos</h2>
-                @forelse ($contrato->pagos->sortByDesc('idpago') as $pago)
+                @php($reales = $contrato->pagos->sortByDesc('idpago')->reject(fn ($p) => $p->esIntentoSinCompletar()))
+                @php($intentos = $contrato->pagos->sortByDesc('idpago')->filter(fn ($p) => $p->esIntentoSinCompletar()))
+                @forelse ($reales as $pago)
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom py-2">
                         <span>
                             {{ $pago->fechapago->format('d/m/Y') }} &middot; {{ $pago->moneda }} {{ $formato($pago->monto) }}
@@ -65,6 +67,19 @@
                 @empty
                     <p class="text-muted mb-0">Todavía no tienes pagos registrados.</p>
                 @endforelse
+
+                @if ($intentos->isNotEmpty())
+                    <details class="mt-3">
+                        <summary class="text-muted small">Intentos sin completar ({{ $intentos->count() }})</summary>
+                        <p class="text-muted small mb-1 mt-2">Son pagos con tarjeta que no se terminaron en Stripe. No se cobró nada y no son deuda.</p>
+                        @foreach ($intentos as $pago)
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom py-1 text-muted small">
+                                <span>{{ $pago->fechapago->format('d/m/Y') }} &middot; {{ $pago->moneda }} {{ $formato($pago->monto) }} &middot; {{ $pago->metodo_etiqueta }}</span>
+                                <span class="badge text-bg-secondary">{{ $pago->estado === 'EXPIRADO' ? 'Expirado' : 'Cancelado' }}</span>
+                            </div>
+                        @endforeach
+                    </details>
+                @endif
             </div>
         </div>
     </div>
@@ -75,10 +90,20 @@
                 <h2 class="h5">Pagar con tarjeta</h2>
                 @if ($contrato->estado === 'VIGENTE' && $saldo > 0)
                     <p class="small text-muted">Se abre la página segura de Stripe para escribir tu tarjeta. El pago se registra en dólares; en la página de Stripe puedes pagar en dólares o en bolivianos con el tipo de cambio de Stripe.</p>
-                    <form method="POST" action="{{ route('portal.pagar', $contrato) }}" novalidate>
+                    <p class="fw-semibold mb-2" id="pago-resumen">
+                        @if ($cuota['cuota'] !== null)Cuota mensual: USD {{ number_format($cuota['cuota'], 2, '.', ',') }} &middot; @endif
+                        Saldo pendiente: USD {{ number_format($cuota['saldo'], 2, '.', ',') }}
+                    </p>
+                    <form method="POST" action="{{ route('portal.pagar', $contrato) }}" novalidate id="pago-form">
                         @csrf
-                        <x-campo name="monto" label="Monto a pagar (USD)" type="number" step="0.01" :min="$minimo" :max="$saldo" :valor="$saldo"
+                        <x-campo name="monto" label="Monto a pagar (USD)" type="number" step="0.01" :min="$minimo" :max="$saldo" :valor="$cuota['sugerido']"
                                  ayuda="Mínimo USD {{ number_format($minimo, 2) }}. No puede superar tu saldo." />
+                        @if ($cuota['cuota'] !== null && $cuota['sugerido'] < $cuota['saldo'])
+                            <div class="d-grid gap-2 mb-3">
+                                <button type="button" class="btn btn-outline-primary btn-sm" data-monto="{{ number_format($cuota['sugerido'], 2, '.', '') }}">Pagar cuota del mes (USD {{ number_format($cuota['sugerido'], 2, '.', ',') }})</button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" data-monto="{{ number_format($cuota['saldo'], 2, '.', '') }}">Pagar saldo total (USD {{ number_format($cuota['saldo'], 2, '.', ',') }})</button>
+                            </div>
+                        @endif
                         <button type="submit" class="btn btn-primary w-100">Pagar con tarjeta</button>
                     </form>
                 @elseif ($contrato->estado === 'VIGENTE')
@@ -91,3 +116,16 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    // Los atajos solo llenan el campo y envían el formulario; el servidor valida el monto igual que siempre.
+    document.querySelectorAll('#pago-form [data-monto]').forEach(function (boton) {
+        boton.addEventListener('click', function () {
+            var form = document.getElementById('pago-form');
+            form.querySelector('[name=monto]').value = boton.dataset.monto;
+            form.requestSubmit();
+        });
+    });
+</script>
+@endpush

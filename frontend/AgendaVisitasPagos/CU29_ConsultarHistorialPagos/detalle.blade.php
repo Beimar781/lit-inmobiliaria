@@ -2,7 +2,7 @@
 
 @section('titulo', 'Pago ' . $pago->idpago . ' - LIT Inmobiliaria')
 
-@php($colores = ['PAGADO' => 'success', 'PENDIENTE' => 'warning', 'ANULADO' => 'secondary'])
+@php($colores = ['PAGADO' => 'success', 'PENDIENTE' => 'warning', 'ANULADO' => 'secondary', 'EXPIRADO' => 'secondary'])
 @php($formato = fn ($valor) => number_format((float) $valor, 2, '.', ','))
 
 @section('contenido')

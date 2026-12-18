@@ -9,6 +9,8 @@ use App\Models\Pago;
 use App\Modules\AgendaVisitasPagos\Compartido\AgendaDeVisitas;
 use App\Modules\AgendaVisitasPagos\Compartido\ComprobanteDePago;
 use App\Modules\AgendaVisitasPagos\Compartido\CronogramaDeAlquiler;
+use App\Modules\AgendaVisitasPagos\Compartido\CuotaSugerida;
+use App\Modules\AgendaVisitasPagos\Compartido\ExpiracionDePagos;
 use App\Modules\AgendaVisitasPagos\Compartido\PagoConTarjeta;
 use App\Services\StripeService;
 use Illuminate\Http\RedirectResponse;
@@ -36,14 +38,20 @@ class PortalClienteController extends Controller
         return view('agendavisitaspagos::PortalCliente.contratos', ['contratos' => $contratos, 'cliente' => $cliente]);
     }
 
-    public function contrato(Request $request, Contrato $contrato): View
+    public function contrato(Request $request, Contrato $contrato, ExpiracionDePagos $expiracion): View
     {
         $this->propio($request, $contrato);
+
+        // Los intentos con tarjeta de este contrato que llevan más de 24 h sin completarse se cierran aquí mismo (consultando a Stripe).
+        foreach (ExpiracionDePagos::candidatos(ExpiracionDePagos::HORAS, $contrato->idcontrato)->get() as $pendiente) {
+            $expiracion->revisar($pendiente);
+        }
 
         return view('agendavisitaspagos::PortalCliente.contrato', [
             'contrato' => $contrato->load(['propiedad', 'pagos']),
             'pagado' => $contrato->totalPagadoUsd(),
             'saldo' => $contrato->saldoUsd(),
+            'cuota' => CuotaSugerida::para($contrato),
             'cuotas' => CronogramaDeAlquiler::cuotas($contrato),
             'minimo' => PagoConTarjeta::MINIMO_USD,
             'resenaPublicada' => \App\Models\Resena::where('idcliente', $contrato->idcliente)->where('idpropiedad', $contrato->idpropiedad)->exists(),

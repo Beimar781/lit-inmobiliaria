@@ -21,7 +21,9 @@
      data-url="{{ route('indicadores.datos', array_filter(['periodo' => $periodo->clave, 'agente' => $agente])) }}"
      data-url-contrato="{{ $verContratos ? url('contratos') : '' }}"
      data-url-contratos="{{ route('reportes.generar', ['tipo' => 'contratos', 'estado' => 'VIGENTE']) }}"
-     data-url-propiedad="{{ $verContratos ? url('propiedades') : '' }}">
+     data-url-propiedad="{{ $verContratos ? url('propiedades') : '' }}"
+     data-agente="{{ $agente }}"
+     @if ($tiempoReal) data-tiempo-real="{{ json_encode($tiempoReal) }}" @endif>
 
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
         <div>
@@ -48,6 +50,9 @@
                 @endif
                 <noscript><button type="submit" class="btn btn-sm btn-secondary">Aplicar</button></noscript>
             </form>
+            @if ($tiempoReal)
+                <span class="ind-envivo conectando" id="ind-envivo" role="status" aria-live="polite"><span class="ind-punto" aria-hidden="true"></span><span id="ind-envivo-texto">Reconectando…</span></span>
+            @endif
             <button type="button" class="btn btn-sm btn-outline-primary ind-filtros" id="ind-actualizar">Actualizar</button>
             <button type="button" class="btn btn-sm btn-dark" id="ind-presentar">Modo presentación</button>
         </div>
@@ -102,6 +107,7 @@
         @endforeach
     </div>
 
+    <div class="ind-aviso" id="ind-aviso" role="status" aria-live="polite"></div>
     <button type="button" class="btn btn-dark ind-salir d-none" id="ind-salir">Salir de la presentación (Esc)</button>
 </div>
 @endsection
@@ -111,5 +117,8 @@
 @endpush
 @push('scripts')
     <script src="{{ $version('vendor/chartjs/chart.umd.min.js') }}"></script>
+    @if ($tiempoReal)
+        <script src="{{ $version('vendor/echo/echo.min.js') }}"></script>
+    @endif
     <script src="{{ $version('js/indicadores.js') }}"></script>
 @endpush

@@ -15,6 +15,7 @@ use App\Models\Usuario;
 use App\Models\Visita;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
+use App\Services\EmisorDeIndicadores;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
@@ -70,7 +71,7 @@ class IndicadoresService
             default => null,
         };
 
-        $clave = implode(':', ['indicadores', $usuario->idusuario, $periodo->clave, $agente ?? 0, $periodo->hasta->toDateString()]);
+        $clave = implode(':', ['indicadores', EmisorDeIndicadores::version(), $usuario->idusuario, $periodo->clave, $agente ?? 0, $periodo->hasta->toDateString()]);
 
         return Cache::remember($clave, self::SEGUNDOS_CACHE, function () use ($alcance, $periodo, $agente) {
             $graficos = [];
