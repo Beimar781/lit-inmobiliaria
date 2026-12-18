@@ -29,7 +29,7 @@ class CU32_InterfazAsistenteTest extends SistemaTestCase
                 ->assertSee('maxlength="300"', false)
                 ->assertSee('Vale · Asesora virtual')
                 ->assertSee('Abrir chat con Vale')
-                ->assertSee('class="vale vale-avatar vale-animada"', false)
+                ->assertSee('class="vale vale-animada"', false)
                 ->assertSee('js/vale.js', false)
                 ->assertSee('¡Hola! ¿Buscas propiedad?')
                 ->assertSee('Tu navegador no permite dictado por voz.');
@@ -85,19 +85,24 @@ class CU32_InterfazAsistenteTest extends SistemaTestCase
         $this->assertStringContainsString('elegirVoz:', $voz); // la que usan los reportes (CU20) sigue igual
     }
 
-    public function test_vale_es_un_avatar_con_la_ilustracion_aportada_y_el_chat_es_un_globo(): void
+    public function test_vale_es_de_cuerpo_completo_con_la_cabeza_de_la_ilustracion_y_el_chat_es_un_globo(): void
     {
         $this->propiedad();
 
         $html = $this->get(route('catalogo.index'))->assertOk()->getContent();
 
-        // Avatar con la ilustración aportada (imagen estática en public/img) y sus gestos por CSS; ya no se dibuja el SVG de cuerpo completo.
-        $this->assertStringContainsString('class="vale-foto"', $html);
-        $this->assertStringContainsString('img/vale-sm.png', $html);
-        $this->assertStringContainsString('alt="Vale, asesora virtual de LIT Inmobiliaria"', $html);
-        $this->assertStringContainsString('class="vale-puntos"', $html);
-        $this->assertStringNotContainsString('class="v-cuerpo"', $html);
-        $this->assertFileExists(base_path('public/img/vale-sm.png'));
+        // Vale de cuerpo completo: cuerpo en SVG (falda lápiz, medias, tacones, credencial y tablet) con la cabeza de la ilustración aportada (recortes en public/img).
+        foreach (['v-cuerpo', 'v-piernas', 'v-torso', 'v-brazo-izq', 'v-brazo-der', 'v-falda', 'v-media', 'v-parpado-ojo', 'v-boca-abierta'] as $parte) {
+            $this->assertStringContainsString('class="' . $parte . '"', $html, "falta {$parte}");
+        }
+        $this->assertStringContainsString('v-cabeza"', $html);
+        $this->assertStringContainsString('v-cabeza-frente"', $html);
+        $this->assertStringContainsString('>LIT</text>', $html);
+        $this->assertStringContainsString('<title>Vale, asesora virtual de LIT Inmobiliaria</title>', $html);
+        foreach (['vale-cabeza.png', 'vale-pelo.png', 'vale-sm.png'] as $imagen) {
+            $this->assertStringContainsString('img/' . $imagen, $html);
+            $this->assertFileExists(base_path('public/img/' . $imagen));
+        }
 
         // Vale de pie, controles del chat en el globo, minimizar, ocultar y volver a llamarla.
         foreach (['asistente-figura', 'asistente-abrir', 'asistente-panel', 'asistente-cerrar', 'asistente-ocultar', 'asistente-ocultar-vale', 'asistente-llamar',
