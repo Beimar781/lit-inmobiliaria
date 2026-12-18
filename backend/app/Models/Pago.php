@@ -21,11 +21,14 @@ class Pago extends Model
     public const PAGADO = 'PAGADO';
     public const PENDIENTE = 'PENDIENTE';
     public const ANULADO = 'ANULADO';
+    /** Intento de pago con tarjeta que nunca se completó (checkout abandonado o vencido). No es deuda ni ingreso. */
+    public const EXPIRADO = 'EXPIRADO';
 
     public const ESTADOS = [
         self::PAGADO => 'Pagado',
         self::PENDIENTE => 'Pendiente',
         self::ANULADO => 'Anulado',
+        self::EXPIRADO => 'Expirado',
     ];
 
     public const USD = 'USD';
@@ -87,6 +90,12 @@ class Pago extends Model
     public function tipoCambioStripeTexto(): string
     {
         return rtrim(rtrim(number_format((float) $this->tipocambio_stripe, 6, '.', ''), '0'), '.');
+    }
+
+    /** ¿Es un intento de pago con tarjeta que no se completó (expirado o cancelado en Stripe)? Solo el pago PAGADO cuenta como dinero. */
+    public function esIntentoSinCompletar(): bool
+    {
+        return $this->estado === self::EXPIRADO || ($this->estado === self::ANULADO && $this->metodo === self::TARJETA);
     }
 
     public function getEstadoEtiquetaAttribute(): string

@@ -26,6 +26,7 @@ class StripeFalso extends StripeService
         $id = 'cs_test_' . (count($this->sesiones) + 1);
         $this->sesiones[$id] = [
             'id' => $id,
+            'status' => 'open',
             'payment_status' => 'unpaid',
             'payment_intent' => null,
             'amount_total' => $centavos,
@@ -51,10 +52,17 @@ class StripeFalso extends StripeService
         return $this->sesiones[$id] ?? throw new \RuntimeException("Sesión {$id} desconocida.");
     }
 
+    /** La sesión venció sin pagarse (Stripe las cierra a las 24 horas). */
+    public function expirar(string $id): void
+    {
+        $this->sesiones[$id]['status'] = 'expired';
+    }
+
     /** El cliente pagó con una tarjeta de prueba. */
     public function pagar(string $id): void
     {
         $this->sesiones[$id]['payment_status'] = 'paid';
+        $this->sesiones[$id]['status'] = 'complete';
         $this->sesiones[$id]['payment_intent'] = 'pi_test_' . $id;
     }
 

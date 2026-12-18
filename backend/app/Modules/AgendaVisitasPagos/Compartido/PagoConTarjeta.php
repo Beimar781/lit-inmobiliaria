@@ -244,6 +244,34 @@ class PagoConTarjeta
             + ($cuenta ? ['cuenta' => $cuenta] : []);
     }
 
+    /**
+     * El checkout venció sin pagarse (Stripe cierra la sesión a las 24 h): el pago PENDIENTE pasa a EXPIRADO, sin comprobante.
+     * No es deuda ni ingreso y no avisa al panel en tiempo real. Si ya estaba PAGADO o ANULADO, no se toca. Idempotente.
+     */
+    public function expirar(Pago $pago, string $motivo = 'venció el checkout de Stripe'): Pago
+    {
+        $expirado = false;
+
+        $actual = DB::transaction(function () use ($pago, &$expirado) {
+            $actual = Pago::lockForUpdate()->findOrFail($pago->idpago);
+
+            if ($actual->estado === Pago::PENDIENTE && $actual->metodo === Pago::TARJETA) {
+                $actual->update(['estado' => Pago::EXPIRADO]);
+                $expirado = true;
+            }
+
+            return $actual;
+        });
+
+        if ($expirado) {
+            BitacoraService::registrar('PAGO_TARJETA_EXPIRADO', 'Pagos', "El pago con tarjeta #{$actual->idpago} del contrato #{$actual->idcontrato} quedó expirado: {$motivo}", [
+                'idpago' => $actual->idpago, 'idcontrato' => $actual->idcontrato,
+            ]);
+        }
+
+        return $actual;
+    }
+
     /** El cliente canceló en la página de Stripe: el pago pendiente queda ANULADO, sin comprobante. Si ya estaba pagado, no se toca. */
     public function cancelar(Pago $pago): Pago
     {

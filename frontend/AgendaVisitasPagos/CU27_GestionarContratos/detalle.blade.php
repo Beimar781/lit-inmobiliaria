@@ -3,7 +3,7 @@
 @section('titulo', 'Contrato ' . $contrato->idcontrato . ' - LIT Inmobiliaria')
 
 @php($colores = ['VIGENTE' => 'success', 'FINALIZADO' => 'secondary', 'RESCINDIDO' => 'danger'])
-@php($coloresPago = ['PAGADO' => 'success', 'PENDIENTE' => 'warning', 'ANULADO' => 'secondary'])
+@php($coloresPago = ['PAGADO' => 'success', 'PENDIENTE' => 'warning', 'ANULADO' => 'secondary', 'EXPIRADO' => 'secondary'])
 
 @section('contenido')
 <a href="{{ route('contratos.index') }}" class="text-decoration-none">&larr; Volver a contratos</a>
