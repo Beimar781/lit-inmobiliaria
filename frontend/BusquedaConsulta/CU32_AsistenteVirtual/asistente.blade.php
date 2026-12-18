@@ -24,8 +24,11 @@
     <section class="asistente-panel" id="asistente-panel" role="dialog" aria-labelledby="asistente-titulo" hidden>
         <header class="asistente-cabecera">
             <div class="asistente-identidad">
-                <div><strong id="asistente-titulo">Vale · Asesora virtual</strong> <span class="cu-etiqueta">(CU32)</span></div>
-                <div class="asistente-linea"><span class="asistente-punto" aria-hidden="true"></span> <span id="asistente-linea-texto">en línea</span></div>
+                <x-asesora-vale class="vale-mini vale-cabecera" :cara="true" aria-hidden="true" />
+                <div>
+                    <div><strong id="asistente-titulo">Vale · Asesora virtual</strong> <span class="cu-etiqueta">(CU32)</span></div>
+                    <div class="asistente-linea"><span class="asistente-punto" aria-hidden="true"></span> <span id="asistente-linea-texto">en línea</span></div>
+                </div>
             </div>
             <div class="asistente-acciones">
                 <button type="button" id="asistente-nueva" title="Nueva conversación" aria-label="Nueva conversación">&#8635;</button>
