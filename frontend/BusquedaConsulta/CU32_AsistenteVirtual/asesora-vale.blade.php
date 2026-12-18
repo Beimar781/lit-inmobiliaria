@@ -69,7 +69,7 @@
             <g class="v-brazo-der">
                 <path class="v-manga" d="M142 90 L150 158"/>
             </g>
-            <g transform="translate(110 70) scale(1.08) translate(-110 -70)">
+            <g transform="translate(110 70) scale(1.12) translate(-110 -70)">
                 @include('busquedaconsulta::CU32_AsistenteVirtual.vale-cabeza')
             </g>
 

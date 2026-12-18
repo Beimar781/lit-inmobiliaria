@@ -1,14 +1,15 @@
-{{-- Cabeza de Vale: rostro adulto y atractivo (óvalo suave, ojos almendrados con pestañas, labios rojo vino con brillo, sombreado suave) con melena castaña en ondas y raya al costado.
-     Variantes por clase en el <svg>: v-pelo-recogido (moño bajo suelto lateral) y v-con-lentes (lentes finos). Por defecto: melena suelta y sin lentes.
+{{-- Cabeza de Vale: rostro suave y expresivo (óvalo redondeado, ojos grandes con iris brillante, labios rosados pequeños, rubor y pecas sutiles) con melena castaña larga, ondulada y voluminosa, raya al costado y un mechón que enmarca el rostro.
+     Variantes por clase en el <svg>: v-pelo-recogido (moño bajo lateral) y v-con-lentes (lentes finos). Por defecto: melena suelta y sin lentes.
      Se usa en el cuerpo completo y en el rostro pequeño de los mensajes. Todo se mueve junto con la cabeza (inclinar, asentir). --}}
 <g class="v-cabeza">
     <g class="v-cabello-atras">
         <g class="v-suelto">
-            <path class="v-melena" d="M89 38 C84.6 18 96 6 110 6 C124 6 135.4 18 131 38 C134 50 129 58 133 68 C136 76 133 82 140 89 C136 95 127 93 122 86 C119 78 119 70 117 62 L103 62 C101 70 101 78 98 86 C93 93 84 95 80 89 C87 82 84 76 87 68 C91 58 86 50 89 38 Z"/>
-            <path class="v-onda" d="M92 54 C88.5 62 93.5 70 89.5 80 M128 54 C131.5 62 126.5 70 130.5 80 M96 70 C95 76 96 80 95 86 M124 70 C125 76 124 80 125 86"/>
+            <path class="v-melena" d="M89 34 C84 20 94 5 110 5 C126 5 136 20 131 34 C138 46 141 60 137 72 C134 82 141 92 138 104 C140 112 132 118 126 114 C124 112 123 110 123 108 C121 100 120 92 118.4 84 C117.8 78 117.4 72 117 66 L103 66 C102.6 72 102.2 78 101.6 84 C100 92 99 100 97 108 C97 110 96 112 94 114 C88 118 80 112 82 104 C79 92 86 82 83 72 C79 60 82 46 89 34 Z"/>
+            <path class="v-capa" d="M131 40 C136 52 135 66 132 76 C129 88 133 98 129 106 C126 98 128 90 127 82 C126 70 130 60 128 48 Z M89 40 C84 52 85 66 88 76 C91 88 87 98 91 106 C94 98 92 90 93 82 C94 70 90 60 92 48 Z"/>
+            <path class="v-onda" d="M134 48 C138 58 134 70 136 82 C137 90 135 96 134 102 M126 72 C124 82 127 90 125 100 M86 48 C82 58 86 70 84 82 C83 90 85 96 86 102 M94 72 C96 82 93 90 95 100"/>
         </g>
         <g class="v-recogido">
-            <path class="v-melena" d="M89 38 C84.6 18 96 6 110 6 C124 6 135.4 18 131 38 L124 46 L96 46 Z"/>
+            <path class="v-melena" d="M89.5 36 C82 20 92 5 110 5 C128 5 138 20 130.5 36 L124 48 L96 48 Z"/>
             <path class="v-melena" d="M123 44 L130.4 44 C131.6 52 130.8 58 128.6 63 L120 63 C122 56 123 50 123 44 Z"/>
             <g class="v-mono" transform="translate(-8.5 7)">
                 <ellipse class="v-melena" cx="133.5" cy="62" rx="10.5" ry="8.4"/>
@@ -18,82 +19,83 @@
         </g>
     </g>
 
-    <path class="v-sombra-cuello" d="M102 62 C105 68 115 68 118 62 C115 65 105 65 102 62 Z"/>
+    <path class="v-sombra-cuello" d="M101 62 C104 69 116 69 119 62 C116 65.6 104 65.6 101 62 Z"/>
     <g class="v-orejas">
-        <ellipse class="v-oreja" cx="90" cy="41" rx="2.7" ry="5"/>
-        <ellipse class="v-oreja" cx="130" cy="41" rx="2.7" ry="5"/>
-        <circle class="v-perla" cx="90.2" cy="47.6" r="1.8"/>
-        <circle class="v-perla" cx="129.8" cy="47.6" r="1.8"/>
+        <ellipse class="v-oreja" cx="89.2" cy="43" rx="2.6" ry="4.6"/>
+        <ellipse class="v-oreja" cx="130.8" cy="43" rx="2.6" ry="4.6"/>
+        <circle class="v-perla" cx="89.4" cy="49" r="1.8"/>
+        <circle class="v-perla" cx="130.6" cy="49" r="1.8"/>
     </g>
-    <path class="v-cara" d="M110 14 C97 14 90 23 90 36 C90 47 94.5 56 100.5 61.5 C104 64.8 107 66 110 66 C113 66 116 64.8 119.5 61.5 C125.5 56 130 47 130 36 C130 23 123 14 110 14 Z"/>
-    <path class="v-contorno" d="M90 36 C90 47 94.5 56 100.5 61.5 C104 64.8 107 66 110 66 C106.5 64 100 60 96.5 53 C93.6 47.5 92 42 91.8 36 Z M130 36 C130 47 125.5 56 119.5 61.5 C116 64.8 113 66 110 66 C113.5 64 120 60 123.5 53 C126.4 47.5 128 42 128.2 36 Z"/>
-    <path class="v-pomulo" d="M94 43 C96 50 100 55 105 58 M126 43 C124 50 120 55 115 58"/>
-    <ellipse class="v-rubor" cx="97" cy="47.6" rx="5.6" ry="3.4"/>
-    <ellipse class="v-rubor" cx="123" cy="47.6" rx="5.6" ry="3.4"/>
-    <ellipse class="v-luz" cx="110" cy="42.5" rx="1.6" ry="5"/>
-    <ellipse class="v-luz" cx="110" cy="62.2" rx="3.6" ry="1.4"/>
+    <path class="v-cara" d="M110 14 C97 14 89.5 24 89.5 37 C89.5 49 95 58 102 62.4 C105 64.2 107.6 65 110 65 C112.4 65 115 64.2 118 62.4 C125 58 130.5 49 130.5 37 C130.5 24 123 14 110 14 Z"/>
+    <path class="v-contorno" d="M89.5 37 C89.5 49 95 58 102 62.4 C105 64.2 107.6 65 110 65 C106 63 99 58 95.6 51 C93 46 92 41 91.8 37 Z M130.5 37 C130.5 49 125 58 118 62.4 C115 64.2 112.4 65 110 65 C114 63 121 58 124.4 51 C127 46 128 41 128.2 37 Z"/>
+    <ellipse class="v-rubor" cx="95.6" cy="48.6" rx="6" ry="3.6"/>
+    <ellipse class="v-rubor" cx="124.4" cy="48.6" rx="6" ry="3.6"/>
+    <g class="v-pecas">
+        <circle cx="94" cy="47" r=".45"/><circle cx="96.6" cy="46.2" r=".45"/><circle cx="98" cy="48.6" r=".45"/><circle cx="95.4" cy="49.6" r=".45"/>
+        <circle cx="126" cy="47" r=".45"/><circle cx="123.4" cy="46.2" r=".45"/><circle cx="122" cy="48.6" r=".45"/><circle cx="124.6" cy="49.6" r=".45"/>
+        <circle cx="108.4" cy="45.2" r=".4"/><circle cx="111.6" cy="45.2" r=".4"/><circle cx="110" cy="44" r=".4"/>
+    </g>
+    <ellipse class="v-luz" cx="110" cy="62" rx="3.4" ry="1.3"/>
 
     <g class="v-cabello">
-        <path class="v-frente" d="M100 12.6 C109 11 123 14 129.4 28 C130.6 34 130.4 41 129.4 46 C128 36 122.6 28 114.6 25.4 C108 23.4 102.6 19.4 100 12.6 Z"/>
-        <path class="v-frente" d="M100 12.6 C94.5 14 89.6 22 89.8 32 C90 40 91 46 92 50 C93.4 43 94.2 36 96.4 29.6 C98 25 99.6 18.6 100 12.6 Z"/>
-        <path class="v-brillo-pelo" d="M103 15.4 C110 14.4 119 17 124.6 25"/>
+        <path class="v-frente" d="M99 11.5 C110 8.5 126 13 131 30 C132.4 38 132 46 130 54 C128.6 44 126 36 122.6 30 C119 26.4 114 24.6 110 23.6 C104.6 22 100.4 18 99 11.5 Z"/>
+        <path class="v-frente" d="M99 11.5 C93 14 89.5 22 89.5 33 C89.5 43 90.4 50 92 57 C92.4 48 92.4 40 93 33.6 C94 27 98 18 99 11.5 Z"/>
+        <path class="v-brillo-pelo" d="M102 14 C110 12.6 121 16 127 26 M126.6 33 C129 40 129.6 46 129 51 M94.6 30 C93.6 38 93.8 46 93.4 52"/>
         <g class="v-suelto">
-            <path class="v-frente" d="M89.8 32 C90 44 90.6 52 92.6 60 C88 56 86.4 44 89.8 32 Z M130 34 C132 46 131.6 56 129 62 C127.4 52 128.4 42 130 34 Z"/>
-            <path class="v-brillo-pelo" d="M91 60 C89 68 93 74 90 84 M129 60 C131 68 127 74 130 84"/>
+            <path class="v-brillo-pelo" d="M91 60 C88 70 92 78 89 90 M129 60 C132 70 128 78 131 90"/>
         </g>
     </g>
 
     <g class="v-cejas">
-        <path d="M94.2 31.6 C97.6 27 104 26.2 107.6 29.4 C103.8 28.2 98.2 29.4 94.2 31.6 Z"/>
-        <path d="M125.8 31.6 C122.4 27 116 26.2 112.4 29.4 C116.2 28.2 121.8 29.4 125.8 31.6 Z"/>
+        <path d="M94.6 29.6 C97 26.2 102 25.6 105.8 27.6"/>
+        <path d="M125.4 29.6 C123 26.2 118 25.6 114.2 27.6"/>
     </g>
     <g class="v-ojos">
         <g class="v-ojo">
-            <path class="v-esclera" d="M94.6 36.6 C97.5 33.4 103 33 106.6 37.2 C103.5 40 98 40 94.6 36.6 Z"/>
-            <circle class="v-iris" cx="100.9" cy="36.5" r="2.9"/>
-            <circle class="v-pupila" cx="100.9" cy="36.5" r="1.25"/>
-            <circle class="v-brillo" cx="101.9" cy="35.6" r=".85"/>
-            <path class="v-parpado" d="M93.6 37.2 C96.8 32.6 103 32.2 107 37 M94.6 36.4 L92.8 35.2"/>
-            <path class="v-pliegue" d="M95.6 33.6 C98.6 30.8 103.4 30.8 106.2 34"/>
-            <path class="v-pestana-baja" d="M96.8 38.8 C99.6 40.2 103.2 39.8 105.6 38"/>
+            <path class="v-esclera" d="M94.6 38.4 C94.6 35 97 33.4 100 33.4 C103 33.4 105.4 35 105.4 38.4 C105.4 41.2 103 42.6 100 42.6 C97 42.6 94.6 41.2 94.6 38.4 Z"/>
+            <circle class="v-iris" cx="100" cy="39" r="3.6"/>
+            <circle class="v-iris-aro" cx="100" cy="39" r="3.6"/>
+            <circle class="v-pupila" cx="100" cy="39" r="1.75"/>
+            <circle class="v-brillo" cx="98.7" cy="37.4" r="1.1"/>
+            <circle class="v-brillo" cx="101.4" cy="40.6" r=".55"/>
+            <path class="v-parpado" d="M94.2 38 C94.6 34.4 97 32.8 100 32.8 C103 32.8 105.4 34.4 105.8 38"/>
+            <path class="v-pestanas" d="M94.6 36 L92.8 34.8 M95.7 34.2 L94.3 32.6"/>
         </g>
         <g class="v-ojo">
-            <path class="v-esclera" d="M125.4 36.6 C122.5 33.4 117 33 113.4 37.2 C116.5 40 122 40 125.4 36.6 Z"/>
-            <circle class="v-iris" cx="119.1" cy="36.5" r="2.9"/>
-            <circle class="v-pupila" cx="119.1" cy="36.5" r="1.25"/>
-            <circle class="v-brillo" cx="120.1" cy="35.6" r=".85"/>
-            <path class="v-parpado" d="M126.4 37.2 C123.2 32.6 117 32.2 113 37 M125.4 36.4 L127.2 35.2"/>
-            <path class="v-pliegue" d="M124.4 33.6 C121.4 30.8 116.6 30.8 113.8 34"/>
-            <path class="v-pestana-baja" d="M123.2 38.8 C120.4 40.2 116.8 39.8 114.4 38"/>
+            <path class="v-esclera" d="M125.4 38.4 C125.4 35 123 33.4 120 33.4 C117 33.4 114.6 35 114.6 38.4 C114.6 41.2 117 42.6 120 42.6 C123 42.6 125.4 41.2 125.4 38.4 Z"/>
+            <circle class="v-iris" cx="120" cy="39" r="3.6"/>
+            <circle class="v-iris-aro" cx="120" cy="39" r="3.6"/>
+            <circle class="v-pupila" cx="120" cy="39" r="1.75"/>
+            <circle class="v-brillo" cx="118.7" cy="37.4" r="1.1"/>
+            <circle class="v-brillo" cx="121.4" cy="40.6" r=".55"/>
+            <path class="v-parpado" d="M125.8 38 C125.4 34.4 123 32.8 120 32.8 C117 32.8 114.6 34.4 114.2 38"/>
+            <path class="v-pestanas" d="M125.4 36 L127.2 34.8 M124.3 34.2 L125.7 32.6"/>
         </g>
     </g>
     <g class="v-lentes">
-        <rect class="v-lente" x="92.4" y="30.2" width="16.4" height="12" rx="3.8"/>
-        <rect class="v-lente" x="111.2" y="30.2" width="16.4" height="12" rx="3.8"/>
-        <path class="v-montura" d="M108.8 34 Q110 32.8 111.2 34 M92.4 32.6 L89.6 31.8 M127.6 32.6 L130.4 31.8"/>
-        <path class="v-reflejo" d="M95.4 32.4 L98.6 32.4 M114.2 32.4 L117.4 32.4"/>
+        <rect class="v-lente" x="91.2" y="29.8" width="17.6" height="15.2" rx="6"/>
+        <rect class="v-lente" x="111.2" y="29.8" width="17.6" height="15.2" rx="6"/>
+        <path class="v-montura" d="M108.8 35 Q110 33.8 111.2 35 M91.2 33 L88.6 32 M128.8 33 L131.4 32"/>
+        <path class="v-reflejo" d="M94.4 32.6 L97.8 32.2 M114.2 32.2 L117.6 32.6"/>
     </g>
-    <path class="v-nariz-sombra" d="M108.6 40 C107.2 44 106.6 47 106.8 49.2 C107.8 47.6 108.6 45 109.2 41 Z M111.4 40 C112.8 44 113.4 47 113.2 49.2 C112.4 47.6 111.4 45 110.8 41 Z"/>
-    <path class="v-nariz" d="M107.6 49.6 C109 51 111 51 112.4 49.6"/>
-    <ellipse class="v-fosa" cx="108" cy="49.7" rx=".85" ry=".5"/>
-    <ellipse class="v-fosa" cx="112" cy="49.7" rx=".85" ry=".5"/>
+    <path class="v-nariz" d="M108.6 47.4 C109.4 48.8 110.6 48.8 111.4 47.4"/>
 
     <g class="v-boca">
         <g class="v-boca-sonrisa">
-            <path class="v-labio v-labio-sup" d="M102.6 55.4 C104.8 53.4 107.8 53 110 54.2 C112.2 53 115.2 53.4 117.6 54.8 C114.6 56.2 112.4 56.8 110 56.8 C107.6 56.8 105 56.6 102.6 55.4 Z"/>
-            <path class="v-labio v-labio-inf" d="M103.2 55.8 C106.4 57 113.6 57 117.2 55.2 C115.8 60.6 113 62 110 62 C107 62 104.4 60.6 103.2 55.8 Z"/>
-            <path class="v-boca-linea" d="M102.4 55.4 C105.4 57.4 114.6 57.4 118 54.6"/>
-            <path class="v-brillo-labio" d="M106 59.4 Q110 60.8 114 59.2"/>
+            <path class="v-labio v-labio-sup" d="M105 54.2 C106.8 52.8 108.8 52.8 110 53.8 C111.2 52.8 113.2 52.8 115 54.2 C113.4 55.4 111.6 55.8 110 55.8 C108.4 55.8 106.6 55.4 105 54.2 Z"/>
+            <path class="v-labio v-labio-inf" d="M105.4 54.6 C107.6 56 112.4 56 114.6 54.6 C113.8 58.2 112 59.2 110 59.2 C108 59.2 106.2 58.2 105.4 54.6 Z"/>
+            <path class="v-boca-linea" d="M104.6 53.6 C106.6 56 113.4 56 115.4 53.6"/>
+            <path class="v-brillo-labio" d="M107.8 57.4 Q110 58.2 112.2 57.4"/>
         </g>
         <g class="v-boca-triste">
-            <path class="v-labio v-labio-sup" d="M102.6 57 C105 55.2 107.8 54.8 110 56 C112.2 54.8 115 55.2 117.4 57 C114.6 57.8 112.4 58 110 58 C107.6 58 105.4 57.8 102.6 57 Z"/>
-            <path class="v-labio v-labio-inf" d="M103 57.4 C106.6 58.2 113.4 58.2 117 57.4 C115.6 61.4 113 62.2 110 62.2 C107 62.2 104.4 61.4 103 57.4 Z"/>
-            <path class="v-boca-linea" d="M102.8 57.2 C106 56.8 114 56.8 117.2 57.2"/>
+            <path class="v-labio v-labio-sup" d="M105.4 55.6 C107 54.4 108.8 54.4 110 55.2 C111.2 54.4 113 54.4 114.6 55.6 C113 56.4 111.6 56.6 110 56.6 C108.4 56.6 107 56.4 105.4 55.6 Z"/>
+            <path class="v-labio v-labio-inf" d="M105.8 55.9 C108 56.6 112 56.6 114.2 55.9 C113.4 58.8 112 59.4 110 59.4 C108 59.4 106.6 58.8 105.8 55.9 Z"/>
+            <path class="v-boca-linea" d="M105.4 55.8 C107.6 55.4 112.4 55.4 114.6 55.8"/>
         </g>
         <g class="v-boca-abierta">
-            <path class="v-boca-hueco" d="M102.4 55.4 C105 53.8 107.6 53.6 110 54.4 C112.4 53.6 115 53.8 117.6 55.4 C116.6 61.8 113.6 63.2 110 63.2 C106.4 63.2 103.4 61.8 102.4 55.4 Z"/>
-            <path class="v-dientes" d="M104.4 55.8 C107 54.8 113 54.8 115.6 55.8 C113 57.6 107 57.6 104.4 55.8 Z"/>
-            <path class="v-labio-contorno" d="M101.8 55.4 C104.4 53.2 107.6 52.8 110 54.2 C112.4 52.8 115.6 53.2 118.2 55.4 M102.6 55.8 C104 62 107 63.6 110 63.6 C113 63.6 116 62 117.4 55.8"/>
+            <path class="v-boca-hueco" d="M105 54 C106.8 52.8 108.8 52.8 110 53.6 C111.2 52.8 113.2 52.8 115 54 C114.6 58.6 112.6 60.2 110 60.2 C107.4 60.2 105.4 58.6 105 54 Z"/>
+            <path class="v-dientes" d="M106.4 54.4 C108.4 53.6 111.6 53.6 113.6 54.4 C112 56 108 56 106.4 54.4 Z"/>
+            <path class="v-labio-contorno" d="M104.8 54 C106.6 52.6 108.8 52.6 110 53.6 C111.2 52.6 113.4 52.6 115.2 54 M105.4 54.4 C106 58.4 108 60.4 110 60.4 C112 60.4 114 58.4 114.6 54.4"/>
         </g>
     </g>
 </g>

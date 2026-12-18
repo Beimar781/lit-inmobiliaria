@@ -38,19 +38,19 @@
 .v-tablet-icono { fill: #fff; }
 .v-tablet-linea { stroke: #cfe0ff; stroke-width: 2; }
 .v-cuello { fill: #e2ae88; }
-.v-cara, .v-piel { fill: #f4cba9; }
+.v-cara, .v-piel { fill: #f6cfae; }
 .v-oreja { fill: #e8b894; }
 .v-perla { fill: #f6f3ec; stroke: #cfc9bd; stroke-width: .4; }
 .v-sombra-cuello { fill: #b97f5d; opacity: .34; }
-.v-contorno { fill: #c68660; opacity: .12; }
+.v-contorno { fill: #d99b7a; opacity: .16; }
 .v-pomulo { fill: none; stroke: #d99a78; stroke-width: 1.4; stroke-linecap: round; opacity: .22; }
-.v-rubor { fill: #e8798a; opacity: .27; }
+.v-rubor { fill: #f2808f; opacity: .3; }
 .v-luz { fill: #fde4cd; opacity: .55; }
 .v-dedos { stroke: #f4cba9; stroke-width: 3.2; }
-.v-melena { fill: #3d2417; }
-.v-onda { fill: none; stroke: #8a5a3c; stroke-width: 1; stroke-linecap: round; opacity: .5; }
-.v-frente { fill: #4a2c1b; }
-.v-brillo-pelo { fill: none; stroke: #9a6a48; stroke-width: 1.1; stroke-linecap: round; opacity: .6; }
+.v-melena { fill: #3b2218; }
+.v-onda { fill: none; stroke: #b27a4c; stroke-width: 1.1; stroke-linecap: round; opacity: .6; }
+.v-frente { fill: #4b2c1b; }
+.v-brillo-pelo { fill: none; stroke: #b98255; stroke-width: 1.2; stroke-linecap: round; opacity: .65; }
 .v-liga { fill: none; stroke: #1f3a68; stroke-width: 1.6; stroke-linecap: round; }
 .v-recogido { display: none; }
 .vale:not(.v-pelo-recogido) .v-orejas { display: none; }
@@ -58,26 +58,30 @@
 .vale.v-pelo-recogido .v-suelto { display: none; }
 .v-lentes { display: none; }
 .vale.v-con-lentes .v-lentes { display: inline; }
-.v-cejas path { fill: #3a2214; stroke: #3a2214; stroke-width: .6; stroke-linejoin: round; }
+.v-cejas path { fill: none; stroke: #4a2c1b; stroke-width: 1.3; stroke-linecap: round; }
 .v-esclera { fill: #fffaf5; }
-.v-iris { fill: #7a4a2a; }
-.v-pupila { fill: #1c120b; }
+.v-iris { fill: #8a5028; }
+.v-pupila { fill: #24140b; }
+.v-iris-aro { fill: none; stroke: #5a3118; stroke-width: .7; opacity: .7; }
+.v-capa { fill: #55331f; }
+.v-pecas circle { fill: #c98760; opacity: .5; }
+.v-pestanas { fill: none; stroke: #3a2214; stroke-width: .9; stroke-linecap: round; opacity: .85; }
 .v-brillo { fill: #fff; }
-.v-parpado { fill: none; stroke: #20130b; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+.v-parpado { fill: none; stroke: #4a2a18; stroke-width: 1.15; stroke-linecap: round; }
 .v-pliegue { fill: none; stroke: #b9805f; stroke-width: .6; stroke-linecap: round; opacity: .55; }
-.v-pestana-baja { fill: none; stroke: #6a4630; stroke-width: .5; stroke-linecap: round; opacity: .7; }
-.v-lente { fill: rgba(255,255,255,.14); stroke: #243049; stroke-width: 1.1; }
-.v-montura { fill: none; stroke: #243049; stroke-width: 1.1; stroke-linecap: round; }
+.v-pestana-baja-x { fill: none; stroke: #6a4630; stroke-width: .5; stroke-linecap: round; opacity: .7; }
+.v-lente { fill: rgba(255,255,255,.12); stroke: #243049; stroke-width: 1; }
+.v-montura { fill: none; stroke: #243049; stroke-width: 1; stroke-linecap: round; }
 .v-reflejo { fill: none; stroke: #fff; stroke-width: 1; stroke-linecap: round; opacity: .75; }
 .v-nariz-sombra { fill: #c98d6b; opacity: .22; }
-.v-nariz { fill: none; stroke: #bf8260; stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; }
+.v-nariz { fill: none; stroke: #d39b79; stroke-width: .9; stroke-linecap: round; }
 .v-fosa { fill: #a86a4c; opacity: .55; }
-.v-labio-sup { fill: #a52a47; }
-.v-labio-inf { fill: #c6405d; }
-.v-boca-linea { fill: none; stroke: #6d1d33; stroke-width: .7; stroke-linecap: round; }
-.v-brillo-labio { fill: none; stroke: #fff; stroke-width: 1; stroke-linecap: round; opacity: .45; }
-.v-labio-contorno { fill: none; stroke: #a52a47; stroke-width: 1.2; stroke-linecap: round; }
-.v-boca-hueco { fill: #6d1d33; }
+.v-labio-sup { fill: #d9577a; }
+.v-labio-inf { fill: #ec7692; }
+.v-boca-linea { fill: none; stroke: #b03a5c; stroke-width: .6; stroke-linecap: round; }
+.v-brillo-labio { fill: none; stroke: #fff; stroke-width: .9; stroke-linecap: round; opacity: .55; }
+.v-labio-contorno { fill: none; stroke: #c94a6c; stroke-width: 1; stroke-linecap: round; }
+.v-boca-hueco { fill: #8a2a44; }
 .v-dientes { fill: #fffaf5; }
 .v-boca-triste, .v-boca-abierta { opacity: 0; }
 
@@ -171,7 +175,7 @@
 .asistente-mensajes { flex: 1; overflow-y: auto; padding: .9rem; background: #f8f9fa; }
 .asistente-fila { display: flex; gap: .5rem; margin-bottom: .75rem; animation: asistente-entra .2s ease-out; }
 .asistente-fila.es-usuario { justify-content: flex-end; }
-.vale-mini { flex: 0 0 auto; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid #dee2e6; background: #dbe9ff; }
+.vale-mini { overflow: hidden; flex: 0 0 auto; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid #dee2e6; background: #dbe9ff; }
 .asistente-columna { position: relative; max-width: 82%; min-width: 0; }
 .asistente-burbuja { position: relative; padding: .55rem .8rem; border-radius: 1.1rem; background: #fff; border: 1px solid #dee2e6; font-size: .9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .asistente-fila:not(.es-usuario) .asistente-burbuja { border-top-left-radius: .3rem; }
