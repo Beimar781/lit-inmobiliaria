@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use Illuminate\Support\Facades\Http;
 
-/** CU32: el chat flotante aparece solo en las páginas públicas del catálogo. La voz (paso 11) se prueba a mano. */
+/** CU32: Vale, la asesora virtual, aparece solo en las páginas públicas del catálogo. La voz (paso 11) se prueba a mano. */
 class CU32_InterfazAsistenteTest extends SistemaTestCase
 {
     protected function setUp(): void
@@ -27,7 +27,11 @@ class CU32_InterfazAsistenteTest extends SistemaTestCase
                 ->assertSee('css/asistente.css', false)
                 ->assertSee('data-csrf="', false)
                 ->assertSee('maxlength="300"', false)
-                ->assertSee('Asistente LIT')
+                ->assertSee('Vale · Asesora virtual')
+                ->assertSee('Abrir chat con Vale')
+                ->assertSee('class="vale vale-animada"', false)
+                ->assertSee('js/vale.js', false)
+                ->assertSee('¡Hola! ¿Buscas propiedad?')
                 ->assertSee('Tu navegador no permite dictado por voz.');
         }
     }
@@ -58,9 +62,26 @@ class CU32_InterfazAsistenteTest extends SistemaTestCase
 
     public function test_el_javascript_nunca_inserta_html(): void
     {
-        $codigo = file_get_contents(base_path('public/js/asistente.js'));
+        foreach (['asistente.js', 'vale.js'] as $archivo) {
+            $codigo = file_get_contents(base_path('public/js/' . $archivo));
 
-        $this->assertStringNotContainsString('innerHTML', $codigo);
-        $this->assertStringNotContainsString('insertAdjacentHTML', $codigo);
+            $this->assertStringNotContainsString('innerHTML', $codigo);
+            $this->assertStringNotContainsString('insertAdjacentHTML', $codigo);
+        }
+    }
+
+    public function test_vale_se_presenta_con_su_nombre_y_respeta_el_movimiento_reducido(): void
+    {
+        $this->assertStringContainsString('Soy Vale, tu asesora virtual de LIT Inmobiliaria', \App\Modules\BusquedaConsulta\CU32_AsistenteVirtual\Plantillas::SALUDO);
+
+        $css = file_get_contents(base_path('public/css/asistente.css'));
+        $this->assertStringContainsString('prefers-reduced-motion: reduce', $css);
+        foreach (['reposo', 'saludo', 'pensando', 'hablando', 'escuchando', 'error'] as $estado) {
+            $this->assertStringContainsString('data-estado="' . $estado . '"', $css);
+        }
+
+        $voz = file_get_contents(base_path('public/js/voz.js'));
+        $this->assertStringContainsString('elegirVozFemenina', $voz);
+        $this->assertStringContainsString('elegirVoz:', $voz); // la que usan los reportes (CU20) sigue igual
     }
 }

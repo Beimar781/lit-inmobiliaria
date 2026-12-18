@@ -70,6 +70,7 @@ class AppServiceProvider extends ServiceProvider
 
         // CU32: <x-asistente-virtual /> en las páginas públicas del catálogo.
         Blade::component('busquedaconsulta::CU32_AsistenteVirtual.asistente', 'asistente-virtual');
+        Blade::component('busquedaconsulta::CU32_AsistenteVirtual.asesora-vale', 'asesora-vale');
     }
 
     /** CU3: texto en español del correo con el enlace para recuperar la contraseña. */

@@ -7,7 +7,7 @@ final class Plantillas
 {
     public const VACIO = 'Escribe tu consulta para que pueda ayudarte.';
     public const LARGO = 'Tu mensaje es demasiado largo (máximo 300 caracteres).';
-    public const SALUDO = '¡Hola! Soy el asistente virtual de LIT Inmobiliaria. Cuéntame qué buscas: zona, tipo de propiedad y presupuesto, o pídeme las novedades.';
+    public const SALUDO = '¡Hola! Soy Vale, tu asesora virtual de LIT Inmobiliaria. Cuéntame qué buscas: zona, tipo de propiedad y presupuesto, o pídeme las novedades.';
     public const AYUDA = 'Puedo recomendarte propiedades disponibles según la zona, el tipo, el presupuesto y los dormitorios. También puedo mostrarte las novedades y las que bajaron de precio.';
     public const AGRADECIMIENTO = '¡Con gusto! Si quieres ver otra opción, dime qué te gustaría cambiar.';
     public const RESULTADOS = 'Encontré {n} propiedad(es) que se ajustan a lo que buscas:';
