@@ -84,4 +84,62 @@ class CU32_InterfazAsistenteTest extends SistemaTestCase
         $this->assertStringContainsString('elegirVozFemenina', $voz);
         $this->assertStringContainsString('elegirVoz:', $voz); // la que usan los reportes (CU20) sigue igual
     }
+
+    public function test_vale_es_de_cuerpo_completo_con_la_cabeza_de_la_ilustracion_y_el_chat_es_un_globo(): void
+    {
+        $this->propiedad();
+
+        $html = $this->get(route('catalogo.index'))->assertOk()->getContent();
+
+        // Vale de cuerpo completo: cuerpo en SVG (falda lápiz, medias, tacones, credencial y tablet) con la cabeza de la ilustración aportada (recortes en public/img).
+        foreach (['v-cuerpo', 'v-piernas', 'v-torso', 'v-brazo-izq', 'v-brazo-der', 'v-falda', 'v-media', 'v-parpado-ojo', 'v-boca-abierta'] as $parte) {
+            $this->assertStringContainsString('class="' . $parte . '"', $html, "falta {$parte}");
+        }
+        $this->assertStringContainsString('v-cabeza"', $html);
+        $this->assertStringContainsString('v-cabeza-frente"', $html);
+        $this->assertStringContainsString('>LIT</text>', $html);
+        $this->assertStringContainsString('<title>Vale, asesora virtual de LIT Inmobiliaria</title>', $html);
+        foreach (['vale-cabeza.png', 'vale-pelo.png', 'vale-sm.png'] as $imagen) {
+            $this->assertStringContainsString('img/' . $imagen, $html);
+            $this->assertFileExists(base_path('public/img/' . $imagen));
+        }
+
+        // Vale de pie, controles del chat en el globo, minimizar, ocultar y volver a llamarla.
+        foreach (['asistente-figura', 'asistente-abrir', 'asistente-panel', 'asistente-cerrar', 'asistente-ocultar', 'asistente-ocultar-vale', 'asistente-llamar',
+            'asistente-nueva', 'asistente-microfono', 'asistente-enviar', 'asistente-texto', 'asistente-mensajes', 'asistente-chips'] as $id) {
+            $this->assertStringContainsString('id="' . $id . '"', $html, "falta #{$id}");
+        }
+        $this->assertStringContainsString('aria-label="Ocultar a Vale"', $html);
+        $this->assertStringContainsString('aria-label="Minimizar el chat con Vale"', $html);
+        $this->assertStringContainsString('<template id="asistente-mini">', $html);
+        $this->assertStringContainsString('vale-cara', $html);
+    }
+
+    public function test_el_estilo_dibuja_el_globo_con_colita_responde_en_celular_y_solo_anima_transform_y_opacidad(): void
+    {
+        $css = file_get_contents(base_path('public/css/asistente.css'));
+
+        $this->assertStringContainsString('.asistente-panel::after', $css);   // la colita que apunta a Vale
+        $this->assertStringContainsString('max-width: 575px', $css);
+        $this->assertStringContainsString('safe-area-inset', $css);
+        $this->assertStringContainsString('vale-oculta', $css);
+        // Nada de animar propiedades que provocan reflujo.
+        preg_match_all('/@keyframes[^{]+\{(.*?)\n(?=@keyframes|\n|\/\*)/s', $css, $bloques);
+        foreach ($bloques[1] as $bloque) {
+            $this->assertDoesNotMatchRegularExpression('/\b(width|height|top|left|margin|padding)\s*:/', $bloque);
+        }
+    }
+
+    public function test_vale_puede_ocultarse_y_volver_a_llamarse_sin_tocar_la_conversacion(): void
+    {
+        $js = file_get_contents(base_path('public/js/vale.js'));
+
+        $this->assertStringContainsString('vale_oculta', $js);
+        $this->assertStringContainsString('asistente-llamar', $js);
+        $this->assertStringContainsString('asistente-ocultar', $js);
+        // El chat sigue usando los mismos servicios: el JS no cambió de rutas.
+        $asistente = file_get_contents(base_path('public/js/asistente.js'));
+        $this->assertStringContainsString('dataset.urlMensaje', $asistente);
+        $this->assertStringContainsString('dataset.urlConversacion', $asistente);
+    }
 }

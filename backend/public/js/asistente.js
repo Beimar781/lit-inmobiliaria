@@ -315,16 +315,16 @@
     // ---------- Panel ----------
     function mostrar(si) {
         panel.hidden = !si;
-        abrir.hidden = si;
         abrir.setAttribute('aria-expanded', si ? 'true' : 'false');
-        if (si) { vale.ocultarPestana(true); vale.saludar(); cargar(); campo.focus(); bajar(); return; }
+        if (si) { vale.ocultarPestana(true); vale.saludar(); cargar(); if (!(window.matchMedia && window.matchMedia('(max-width: 575px)').matches)) { campo.focus(); } bajar(); return; }
         if (escritura) { escritura(); }
         if (reconocimiento) { reconocimiento.onend = null; reconocimiento.abort(); finDeEscucha(); estado.textContent = ''; }
         detenerLectura();
         abrir.focus();
     }
 
-    abrir.addEventListener('click', function () { mostrar(true); });
+    // Vale se queda a la vista mientras se conversa: tocarla abre o minimiza el globo del chat.
+    abrir.addEventListener('click', function () { mostrar(panel.hidden); });
     porId('cerrar').addEventListener('click', function () { mostrar(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { mostrar(false); } });
     porId('formulario').addEventListener('submit', function (e) { e.preventDefault(); mandar(campo.value); });

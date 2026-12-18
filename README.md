@@ -446,7 +446,7 @@ Las pruebas automáticas **nunca** llaman a Gemini (usan respuestas simuladas).
 
 ## 12. Asistente virtual (CU32)
 
-En el **catálogo público** y en la ficha de cada propiedad hay un botón flotante con el rostro de **Vale**, la asesora virtual de LIT, que abre un chat. Vale es un personaje animado dibujado con SVG y CSS (sin imágenes ni librerías externas): respira y parpadea en reposo, saluda al abrirse, mira hacia arriba mientras piensa, mueve la boca al responder (sigue a la voz si la lectura en voz alta está activa), inclina la cabeza al escuchar y se disculpa si hay un error. Con «movimiento reducido» en el sistema operativo no se anima. Es solo la presentación: el chat, las rutas, las tablas y los límites son los mismos. El visitante escribe o dicta lo que busca («departamento en alquiler en Equipetrol hasta 500», «¿qué hay nuevo?», «algo más barato») y recibe hasta 3 propiedades **disponibles** con enlace a la ficha y para agendar visita. No pide iniciar sesión y recuerda lo pedido durante la conversación.
+En el **catálogo público** y en la ficha de cada propiedad aparece **Vale**, la asesora virtual de LIT, de pie en la esquina inferior derecha (con un globo «¡Hola! ¿Buscas propiedad?»); al tocarla, el chat se abre como un globo de diálogo grande con colita hacia ella, y se puede minimizar o ocultar a Vale (queda una pestaña «Vale» para volver a llamarla). Vale se muestra como un avatar circular con una ilustración de busto (`backend/public/img/vale-sm.png`), con un anillo azul LIT, animado solo con CSS: respira en reposo, salta al saludar, muestra tres puntos al pensar, el anillo pulsa al responder (sigue a la voz si la lectura en voz alta está activa), emite ondas al escuchar y tiembla con un anillo ámbar si hay un error. Con «movimiento reducido» en el sistema operativo no se anima. Es solo la presentación: el chat, las rutas, las tablas y los límites son los mismos. El visitante escribe o dicta lo que busca («departamento en alquiler en Equipetrol hasta 500», «¿qué hay nuevo?», «algo más barato») y recibe hasta 3 propiedades **disponibles** con enlace a la ficha y para agendar visita. No pide iniciar sesión y recuerda lo pedido durante la conversación.
 
 La búsqueda la hace **siempre el sistema**. La IA (Google Gemini) se usa solo para **interpretar** la frase y **redactar** la respuesta: no consulta la base ni recibe datos de propietarios o clientes, y lo que devuelve se valida antes de usarse. **Modo básico:** sin llave, con la IA caída o al llegar al tope del día, el asistente sigue respondiendo con reglas propias y textos fijos.
 
@@ -492,3 +492,7 @@ Con `--ciclo5 --sql=ruta` se escribe el mismo plan como script SQL para PostgreS
 **Para probar:** usa las cuentas de la sección 4 (Administrador, Agente y Asistente); el asistente virtual no necesita cuenta.
 
 **Base de datos del ciclo.** Las migraciones `2026_12_09_000032` y `000033` (`conversacion` y `mensajeasistente`) son aditivas e idempotentes. El panel de indicadores no crea tablas.
+
+## Créditos
+
+- Ilustración del avatar de Vale: [AUTOR/SITIO — completar según la licencia de descarga].

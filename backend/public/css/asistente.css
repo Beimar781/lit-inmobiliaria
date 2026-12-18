@@ -1,102 +1,138 @@
-/* CU32: Vale, la asesora virtual (chat flotante). Las animaciones usan solo transform y opacity. */
+/* CU32: Vale, la asesora virtual de cuerpo completo y su chat en un globo de diálogo. Las animaciones usan solo transform y opacity. */
 
 /* ---------- Dibujo de Vale (SVG propio) ---------- */
-.vale { display: block; }
+.vale { display: block; overflow: visible; }
 .vale * { transform-box: fill-box; transform-origin: center; }
-.vale .v-cabeza { transform-box: view-box; transform-origin: 60px 94px; }
-.vale .v-mano { transform-box: view-box; transform-origin: 95px 100px; }
+.vale [transform] { transform-box: view-box; transform-origin: 0 0; }
+.vale .v-cab { transform-box: view-box; transform-origin: 110px 78px; }
+.vale .v-cuerpo { transform-box: view-box; transform-origin: 110px 420px; }
+.vale .v-torso { transform-box: view-box; transform-origin: 110px 200px; }
+.vale .v-brazo-der { transform-box: view-box; transform-origin: 142px 88px; }
+.vale .v-antebrazo-der { transform-box: view-box; transform-origin: 150px 158px; }
+.vale .v-antebrazo-izq { transform-box: view-box; transform-origin: 70px 158px; }
 .v-fondo { fill: #dbe9ff; }
-.v-saco { fill: #1f3a68; }
+.v-sombra { fill: #1f3a68; opacity: .14; }
+.v-saco { fill: #2b4c78; }
+.v-manga, .v-puno, .v-dedos, .v-cinta-gafete, .v-costura, .v-gafete-linea, .v-tablet-linea { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.v-manga { stroke: #2b4c78; stroke-width: 17; }
+.v-puno { stroke: #fff; stroke-width: 14; stroke-linecap: butt; }
 .v-blusa { fill: #fff; }
-.v-solapa { fill: #16305c; }
-.v-cuello { fill: #dda57f; }
-.v-cara, .v-piel { fill: #f0c3a0; }
-.v-cabello { fill: #4a2b1b; }
-.v-flequillo { fill: #5b3522; }
-.v-cejas path { fill: none; stroke: #4a2b1b; stroke-width: 2; stroke-linecap: round; }
-.v-ojo ellipse { fill: #2b1a12; }
-.v-brillo { fill: #fff; }
-.v-nariz { fill: none; stroke: #d39a78; stroke-width: 1.4; stroke-linecap: round; }
-.v-mejilla { fill: #f08a7a; opacity: .35; }
-.v-boca { fill: none; stroke: #b5473f; stroke-width: 2.2; stroke-linecap: round; }
-.v-boca-triste, .v-boca-abierta, .v-mano { opacity: 0; }
-.v-boca-hueco { fill: #8f2f35; }
-.v-lengua { fill: #d9606a; }
+.v-solapa { fill: #213d63; }
+.v-costura { stroke: #213d63; stroke-width: 1.4; }
+.v-boton { fill: #c9d6ea; }
+.v-falda { fill: #34547f; }
+.v-falda-pliegue { fill: none; stroke: #284468; stroke-width: 1.4; stroke-linecap: round; opacity: .8; }
+.v-falda-luz { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .07; }
+.v-media { fill: #f6c394; }
+.v-brillo-media { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; opacity: .22; }
+.v-zapato { fill: #1b2233; }
+.v-tacon { fill: #11161f; }
+.v-cinta-gafete { stroke: #0d6efd; stroke-width: 2.2; }
+.v-gafete-fondo { fill: #fff; stroke: #c5d3ea; stroke-width: 1; }
+.v-gafete-cabeza { fill: #0d6efd; }
+.v-gafete-texto { fill: #fff; font: 800 13px/1 system-ui, "Segoe UI", Arial, sans-serif; letter-spacing: .5px; }
+.v-gafete-linea { stroke: #b9c7df; stroke-width: 2; }
+.v-tablet-cuerpo { fill: #e6ecf7; stroke: #11161f; stroke-width: 2; }
+.v-tablet-pantalla { fill: #0d6efd; }
+.v-tablet-icono { fill: #fff; }
+.v-tablet-linea { stroke: #cfe0ff; stroke-width: 2; }
+.v-cuello { fill: #f5b987; }
+.v-piel { fill: #fecf9e; }
+.v-dedos { stroke: #fecf9e; stroke-width: 3.2; }
+.v-rostro, .v-pelo-frente { pointer-events: none; }
+.v-parpado-ojo { opacity: 0; transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(.1); }
+.v-parpado-ojo ellipse { fill: #fbc998; }
+.v-parpado-ojo path { fill: none; stroke: #2a1512; stroke-width: .8; stroke-linecap: round; }
+.v-labio-sup { fill: #df5b66; }
+.v-labio-inf { fill: #ec7580; }
+.v-labio-linea { fill: none; stroke: #b9434f; stroke-width: .4; stroke-linecap: round; opacity: .75; }
+.vale-animada .v-sonrisa { transition: opacity .2s ease; }
+.asistente[data-estado="error"] .vale-animada .v-sonrisa { opacity: 0; }
+.v-boca-abierta { fill: #9a2f46; opacity: 0; transform-box: fill-box; transform-origin: 50% 20%; }
+.vale-animada .v-cab { transition: transform .3s ease; }
+.vale-animada .v-brazo-der, .vale-animada .v-antebrazo-der, .vale-animada .v-antebrazo-izq, .vale-animada .v-torso { transition: transform .45s ease; }
+.vale-animada .v-parpado-ojo { transition: transform .06s ease; }
+.vale-animada.v-parpadeo .v-parpado-ojo { opacity: 1; transform: scaleY(1); }
 
-.vale-animada .v-cabeza, .vale-animada .v-ojos, .vale-animada .v-cejas, .vale-animada .v-cejas path { transition: transform .3s ease; }
-.vale-animada .v-ojo { transition: transform .08s ease; }
-.vale-animada .v-boca-sonrisa, .vale-animada .v-boca-triste, .vale-animada .v-boca-abierta, .vale-animada .v-mano { transition: opacity .2s ease; }
-.vale-animada.v-parpadeo .v-ojo { transform: scaleY(.08); }
-
-/* Reposo: respira y mueve apenas la cabeza */
+/* Reposo: respira, se balancea apenas y mueve la cabeza */
 .asistente[data-estado="reposo"] .vale-animada .v-torso { animation: vale-respira 4.4s ease-in-out infinite; }
-.asistente[data-estado="reposo"] .vale-animada .v-cabeza { animation: vale-cabecea 7s ease-in-out infinite; }
-/* Saludo: levanta la mano y la mueve */
-.asistente[data-estado="saludo"] .vale-animada .v-mano { opacity: 1; animation: vale-saluda .55s ease-in-out infinite; }
-.asistente[data-estado="saludo"] .vale-animada .v-cejas { transform: translateY(-1.5px); }
-.asistente[data-estado="saludo"] .vale-animada .v-cabeza { transform: rotate(3deg); }
-/* Pensando: mira hacia arriba */
-.asistente[data-estado="pensando"] .vale-animada .v-ojos { transform: translate(2.2px, -2.8px); }
-.asistente[data-estado="pensando"] .vale-animada .v-cejas { transform: translateY(-2px); }
-.asistente[data-estado="pensando"] .vale-animada .v-cabeza { transform: rotate(-4deg); }
-/* Hablando: la boca se abre y se cierra */
-.asistente[data-estado="hablando"] .vale-animada .v-boca-sonrisa { opacity: 0; }
+.asistente[data-estado="reposo"] .vale-animada .v-cuerpo { animation: vale-balanceo 7.5s ease-in-out infinite; }
+.asistente[data-estado="reposo"] .vale-animada .v-cab { animation: vale-cabecea 7s ease-in-out infinite; }
+/* Saludo: levanta el brazo derecho y mueve la mano */
+.asistente[data-estado="saludo"] .vale-animada .v-brazo-der { transform: rotate(-20deg); }
+.asistente[data-estado="saludo"] .vale-animada .v-antebrazo-der { transform: translate(23.5px, -7px) rotate(-166deg); animation: vale-saluda .6s ease-in-out infinite; }
+.asistente[data-estado="saludo"] .vale-animada .v-cab { transform: rotate(3deg); }
+/* Pensando: inclina la cabeza, mira hacia arriba y lleva la mano junto al mentón */
+.asistente[data-estado="pensando"] .vale-animada .v-brazo-der { transform: rotate(17deg) scaleY(.75); }
+.asistente[data-estado="pensando"] .vale-animada .v-antebrazo-der { transform: translate(-15.7px, -17.5px) rotate(174deg); }
+.asistente[data-estado="pensando"] .vale-animada .v-antebrazo-izq { transform: rotate(-80deg); }
+.vale-animada .v-tablet { transition: opacity .3s ease; }
+.asistente[data-estado="pensando"] .vale-animada .v-tablet { opacity: 0; }
+.asistente[data-estado="pensando"] .vale-animada .v-cab { transform: rotate(-5deg); }
+/* Hablando: la boca se abre y se cierra y la mano hace un gesto suave */
 .asistente[data-estado="hablando"] .vale-animada .v-boca-abierta { opacity: 1; animation: vale-habla .3s ease-in-out infinite alternate; }
 .asistente[data-estado="hablando"][data-sync] .vale-animada .v-boca-abierta { animation: none; transform: scaleY(.3); transition: transform .08s ease; }
 .asistente[data-estado="hablando"][data-sync] .vale-animada.v-abre .v-boca-abierta { transform: scaleY(1); }
-.asistente[data-estado="hablando"] .vale-animada .v-cejas { transform: translateY(-.8px); }
-/* Escuchando: inclina la cabeza y aparece la onda */
-.asistente[data-estado="escuchando"] .vale-animada .v-cabeza { transform: rotate(-9deg); }
-.asistente[data-estado="escuchando"] .vale-animada .v-cejas { transform: translateY(-1.4px); }
+.asistente[data-estado="hablando"] .vale-animada .v-brazo-der { transform: rotate(-14deg); }
+.asistente[data-estado="hablando"] .vale-animada .v-antebrazo-der { transform: translate(16.7px, -4px) rotate(-165deg); animation: vale-gesto 1.3s ease-in-out infinite alternate; }
+/* Escuchando: inclina la cabeza; junto al micrófono aparece la onda */
+.asistente[data-estado="escuchando"] .vale-animada .v-cab { transform: rotate(-9deg); }
 .asistente[data-estado="escuchando"] .vale-onda { display: flex; }
-/* Error: gesto de disculpa */
-.asistente[data-estado="error"] .vale-animada .v-boca-sonrisa { opacity: 0; }
-.asistente[data-estado="error"] .vale-animada .v-boca-triste { opacity: 1; }
-.asistente[data-estado="error"] .vale-animada .v-cejas path:nth-child(1) { transform: rotate(-12deg) translateY(-1px); }
-.asistente[data-estado="error"] .vale-animada .v-cejas path:nth-child(2) { transform: rotate(12deg) translateY(-1px); }
-.asistente[data-estado="error"] .vale-animada .v-ojos { transform: translateY(1.2px); }
-.asistente[data-estado="error"] .vale-animada .v-cabeza { transform: rotate(3.5deg) translateY(1px); }
+/* Error: gesto de disculpa (encoge los hombros, palma abierta, ojos y cejas tristes) */
+.asistente[data-estado="error"] .vale-animada .v-cab { transform: rotate(4deg) translateY(1px); }
+.asistente[data-estado="error"] .vale-animada .v-torso { transform: translateY(-3px); }
+.asistente[data-estado="error"] .vale-animada .v-antebrazo-der { transform: rotate(-133deg); }
 
-/* ---------- Burbuja cerrada y pestaña ---------- */
-.asistente-boton { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1040; width: 68px; height: 68px; padding: 0; border: 3px solid #fff;
-    border-radius: 50%; background: #dbe9ff; box-shadow: 0 .5rem 1.25rem rgba(31,58,104,.4); cursor: pointer; transition: transform .2s ease; }
-.asistente-boton:hover { transform: scale(1.06); }
-.asistente-boton .vale { width: 100%; height: 100%; border-radius: 50%; }
-.asistente-boton-punto { position: absolute; right: 0; bottom: 2px; width: 15px; height: 15px; border-radius: 50%; background: #20c997; border: 2px solid #fff; }
-.vale-pestana { position: fixed; right: calc(1.25rem + 68px + .65rem); bottom: 1.9rem; z-index: 1040; display: flex; align-items: center; gap: .35rem;
-    max-width: 14rem; padding: .5rem .5rem .5rem .85rem; border-radius: 1rem; background: #fff; color: #212529; font-size: .85rem; font-weight: 600;
-    box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.22); animation: vale-pestana .35s ease-out; }
-.vale-pestana::after { content: ""; position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; background: #fff; transform: translateY(-50%) rotate(45deg); }
+/* ---------- Vale de pie (colapsada) ---------- */
+.asistente { --vale-alto: 256px; --vale-ancho: 123px; --vale-margen: 1rem; --vale-suelo: .6rem; }
+.vale-figura { position: fixed; right: calc(var(--vale-margen) + env(safe-area-inset-right, 0px)); bottom: calc(var(--vale-suelo) + env(safe-area-inset-bottom, 0px)); z-index: 1040;
+    width: var(--vale-ancho); height: var(--vale-alto); }
+.asistente-boton { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .2s ease; border-radius: 1rem; }
+.asistente-boton:hover { transform: translateY(-3px); }
+.asistente-boton .vale { width: 100%; height: 100%; filter: drop-shadow(0 6px 8px rgba(31,58,104,.28)); }
+.vale-ocultar { position: absolute; top: 2px; right: -2px; z-index: 1; width: 1.6rem; height: 1.6rem; padding: 0; border: 1px solid #c5d3ea; border-radius: 50%; background: #fff; color: #495057;
+    font-size: 1rem; line-height: 1; box-shadow: 0 2px 6px rgba(0,0,0,.18); opacity: 0; transition: opacity .2s ease; }
+.vale-figura:hover .vale-ocultar, .vale-figura:focus-within .vale-ocultar { opacity: 1; }
+@media (hover: none) { .vale-ocultar { opacity: .85; } }
+.vale-llamar { position: fixed; right: calc(var(--vale-margen) + env(safe-area-inset-right, 0px)); bottom: calc(var(--vale-margen) + env(safe-area-inset-bottom, 0px)); z-index: 1040;
+    display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .9rem; border: 0; border-radius: 999px; background: #1f3a68; color: #fff; font-size: .85rem; font-weight: 600;
+    box-shadow: 0 .4rem 1rem rgba(31,58,104,.4); animation: vale-pestana .3s ease-out; }
+.vale-llamar:hover { background: #2c5aa0; }
+.asistente.vale-oculta .vale-figura, .asistente.vale-oculta .vale-pestana, .asistente.vale-oculta .asistente-panel { display: none !important; }
+
+/* Globo pequeño "¡Hola! ¿Buscas propiedad?" junto a la cabeza de Vale */
+.vale-pestana { position: fixed; right: calc(var(--vale-margen) + var(--vale-ancho) + 14px + env(safe-area-inset-right, 0px)); bottom: calc(var(--vale-alto) - 74px); z-index: 1040;
+    display: flex; align-items: center; gap: .35rem; max-width: 14rem; padding: .55rem .5rem .55rem .9rem; border: 1px solid #c5d3ea; border-radius: 1.2rem; background: #fff; color: #212529;
+    font-size: .88rem; font-weight: 600; box-shadow: 0 .5rem 1.5rem rgba(31,58,104,.22); animation: vale-pestana .35s ease-out; }
+.vale-pestana::before { content: ""; position: absolute; right: -8px; top: 50%; width: 14px; height: 14px; background: #fff; border-top: 1px solid #c5d3ea; border-right: 1px solid #c5d3ea;
+    transform: translateY(-50%) rotate(45deg); }
 .vale-pestana button { border: 0; background: none; color: #6c757d; font-size: 1.1rem; line-height: 1; padding: .1rem .35rem; border-radius: .4rem; }
 .vale-pestana button:hover { background: #f1f3f5; }
 
-/* ---------- Panel ---------- */
-.asistente-panel { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1045; display: flex; flex-direction: column;
-    width: 380px; height: 600px; max-height: calc(100vh - 2.5rem); background: #fff; border-radius: 1rem; overflow: hidden;
-    box-shadow: 0 1rem 3rem rgba(0,0,0,.25); animation: asistente-entra .25s ease-out; }
+/* ---------- El chat: un globo de diálogo grande con colita hacia Vale ---------- */
+.asistente-panel { position: fixed; right: calc(var(--vale-margen) + var(--vale-ancho) + 18px + env(safe-area-inset-right, 0px)); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 1045;
+    display: flex; flex-direction: column; width: 400px; height: 580px; max-height: calc(100vh - 2rem); background: #fff; border: 1px solid #c5d3ea; border-radius: 1.6rem;
+    box-shadow: 0 1rem 3rem rgba(31,58,104,.28); animation: asistente-entra .25s ease-out; }
+.asistente-panel::after { content: ""; position: absolute; right: -11px; bottom: calc(var(--vale-alto) - 56px); width: 20px; height: 20px; background: #f8f9fa;
+    border-top: 1px solid #c5d3ea; border-right: 1px solid #c5d3ea; border-top-right-radius: 5px; transform: rotate(45deg); }
 .asistente-panel[hidden], .asistente [hidden] { display: none !important; }
-.asistente-cabecera { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .6rem .8rem; background: linear-gradient(135deg, #1f3a68, #2c5aa0); color: #fff; }
-.asistente-identidad { display: flex; align-items: center; gap: .7rem; min-width: 0; }
-.vale-marco { position: relative; flex: 0 0 auto; width: 3.6rem; height: 3.6rem; }
-.vale-marco .vale { width: 100%; height: 100%; border-radius: 50%; border: 2px solid rgba(255,255,255,.75); }
-.vale-onda { position: absolute; right: -1.1rem; top: 50%; display: none; align-items: center; gap: 2px; height: 1.4rem; transform: translateY(-50%); }
-.vale-onda i { display: block; width: 3px; height: 100%; border-radius: 2px; background: #9ec5fe; animation: vale-onda .9s ease-in-out infinite; }
-.vale-onda i:nth-child(2) { animation-delay: .15s; }
-.vale-onda i:nth-child(3) { animation-delay: .3s; }
-.vale-onda i:nth-child(4) { animation-delay: .45s; }
+.asistente-cabecera { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .7rem .9rem; background: linear-gradient(135deg, #1f3a68, #2c5aa0); color: #fff; border-radius: calc(1.6rem - 1px) calc(1.6rem - 1px) 0 0; }
+.asistente-identidad { min-width: 0; display: flex; align-items: center; gap: .6rem; }
+.vale-cabecera { width: 2.6rem; height: 2.6rem; border-color: #fff; }
 .asistente-linea { font-size: .75rem; color: #d0e2ff; }
 .asistente-punto { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: #20c997; }
-.asistente-acciones { flex: 0 0 auto; }
+.asistente-acciones { flex: 0 0 auto; display: flex; }
 .asistente-acciones button { background: none; border: 0; color: #fff; font-size: 1.15rem; line-height: 1; padding: .3rem .45rem; border-radius: .4rem; }
 .asistente-acciones button:hover, .asistente-acciones button[aria-pressed="true"] { background: rgba(255,255,255,.2); }
 .asistente button:focus-visible, .asistente a:focus-visible, .asistente input:focus-visible { outline: 3px solid #ffc107; outline-offset: 1px; }
 .asistente-mensajes { flex: 1; overflow-y: auto; padding: .9rem; background: #f8f9fa; }
 .asistente-fila { display: flex; gap: .5rem; margin-bottom: .75rem; animation: asistente-entra .2s ease-out; }
 .asistente-fila.es-usuario { justify-content: flex-end; }
-.vale-mini { flex: 0 0 auto; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1px solid #dee2e6; }
-.asistente-columna { max-width: 82%; min-width: 0; }
-.asistente-burbuja { padding: .55rem .8rem; border-radius: 1rem; background: #fff; border: 1px solid #dee2e6; font-size: .9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-.es-usuario .asistente-burbuja { background: #0d6efd; border-color: #0d6efd; color: #fff; }
+.vale-mini { flex: 0 0 auto; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 2px solid #0d6efd; background: #dbe9ff; object-fit: cover; object-position: 50% 14%; }
+.asistente-columna { position: relative; max-width: 82%; min-width: 0; }
+.asistente-burbuja { position: relative; padding: .55rem .8rem; border-radius: 1.1rem; background: #fff; border: 1px solid #dee2e6; font-size: .9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.asistente-fila:not(.es-usuario) .asistente-burbuja { border-top-left-radius: .3rem; }
+.es-usuario .asistente-burbuja { background: #0d6efd; border-color: #0d6efd; color: #fff; border-top-right-radius: .3rem; }
 .asistente-hora { font-size: .68rem; color: #868e96; margin-top: .15rem; }
 .es-usuario .asistente-hora { text-align: right; }
 .asistente-tarjeta { margin-top: .5rem; border: 1px solid #dee2e6; border-radius: .75rem; background: #fff; overflow: hidden; }
@@ -112,13 +148,18 @@
 .asistente-chips button:hover { background: #e7f1ff; }
 .asistente-estado { min-height: 1.1rem; padding: 0 .85rem; font-size: .75rem; color: #0d6efd; }
 .asistente-nota { padding: 0 .85rem .25rem; font-size: .72rem; color: #6c757d; }
-.asistente-entrada { display: flex; gap: .4rem; padding: .25rem .75rem 0; }
+.asistente-entrada { display: flex; align-items: center; gap: .4rem; padding: .25rem .75rem 0; }
 .asistente-entrada input { flex: 1; min-width: 0; border: 1px solid #ced4da; border-radius: 999px; padding: .45rem .9rem; font-size: .9rem; }
 .asistente-entrada button { flex: 0 0 auto; width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%; background: #0d6efd; color: #fff; }
 .asistente-entrada button.asistente-mic { background: #e9ecef; color: #212529; }
 .asistente-entrada button.escuchando { background: #dc3545; color: #fff; animation: asistente-pulso 1s infinite; }
 .asistente-entrada button:disabled { opacity: .55; }
-.asistente-contador { text-align: right; padding: 0 .9rem .35rem; font-size: .68rem; color: #868e96; }
+.vale-onda { display: none; align-items: center; gap: 2px; height: 1.4rem; }
+.vale-onda i { display: block; width: 3px; height: 100%; border-radius: 2px; background: #0d6efd; animation: vale-onda .9s ease-in-out infinite; }
+.vale-onda i:nth-child(2) { animation-delay: .15s; }
+.vale-onda i:nth-child(3) { animation-delay: .3s; }
+.vale-onda i:nth-child(4) { animation-delay: .45s; }
+.asistente-contador { text-align: right; padding: 0 .9rem .5rem; font-size: .68rem; color: #868e96; }
 .asistente-escribiendo span { display: inline-block; width: .4rem; height: .4rem; margin-right: .2rem; border-radius: 50%; background: #adb5bd; animation: asistente-salto 1s infinite; }
 .asistente-escribiendo span:nth-child(2) { animation-delay: .15s; }
 .asistente-escribiendo span:nth-child(3) { animation-delay: .3s; }
@@ -126,24 +167,32 @@
 @keyframes asistente-entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes asistente-salto { 50% { transform: translateY(-4px); } }
 @keyframes asistente-pulso { 50% { box-shadow: 0 0 0 7px rgba(220,53,69,.2); } }
-@keyframes vale-respira { 50% { transform: translateY(1.6px) scale(1.012); } }
-@keyframes vale-cabecea { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
-@keyframes vale-saluda { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(24deg); } }
+@keyframes vale-respira { 50% { transform: translateY(1.8px) scale(1.01); } }
+@keyframes vale-balanceo { 0%, 100% { transform: rotate(-.7deg); } 50% { transform: rotate(.7deg); } }
+@keyframes vale-cabecea { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+@keyframes vale-saluda { 0%, 100% { transform: translate(23.5px, -7px) rotate(-152deg); } 50% { transform: translate(23.5px, -7px) rotate(-180deg); } }
+@keyframes vale-gesto { from { transform: translate(16.7px, -4px) rotate(-158deg); } to { transform: translate(16.7px, -4px) rotate(-176deg); } }
 @keyframes vale-habla { from { transform: scaleY(.22); } to { transform: scaleY(1); } }
 @keyframes vale-onda { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
 @keyframes vale-pestana { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
 
-/* Celular: burbuja de 56 px que no tapa filtros ni botones, y panel casi a pantalla completa */
+/* Celular: Vale más pequeña (de la cintura para arriba) y el globo casi a todo el ancho, encima de ella */
 @media (max-width: 575px) {
-    .asistente-boton { right: .75rem; bottom: .75rem; width: 56px; height: 56px; }
-    .asistente-boton-punto { width: 12px; height: 12px; }
-    .vale-pestana { right: calc(.75rem + 56px + .6rem); bottom: 1rem; max-width: 11rem; font-size: .8rem; }
-    .asistente-panel { right: 0; left: 0; bottom: 0; width: auto; height: 92vh; max-height: none; border-radius: 1rem 1rem 0 0; }
+    .asistente { --vale-alto: 132px; --vale-ancho: 88px; --vale-margen: .5rem; --vale-suelo: 0px; }
+    .vale-figura { clip-path: inset(-24px -24px 0 -24px); }
+    .asistente-boton .vale { width: 100%; height: auto; }
+    .vale-pestana { right: calc(var(--vale-margen) + var(--vale-ancho) + 8px + env(safe-area-inset-right, 0px)); bottom: calc(var(--vale-alto) - 64px); max-width: calc(100vw - var(--vale-ancho) - 2rem); font-size: .8rem; }
+    .asistente-panel { right: .5rem; left: .5rem; width: auto; bottom: calc(var(--vale-alto) + 14px + env(safe-area-inset-bottom, 0px)); height: calc(100dvh - var(--vale-alto) - 2.4rem); max-height: none; }
+    .asistente-panel::after { right: 3.2rem; bottom: -11px; transform: rotate(135deg); background: #fff; }
+    /* Con el teclado abierto Vale se aparta y el globo ocupa el espacio, para no tapar el campo de texto */
+    .asistente:has(.asistente-entrada input:focus) .vale-figura { display: none; }
+    .asistente:has(.asistente-entrada input:focus) .asistente-panel { bottom: .5rem; height: calc(100dvh - 1rem); }
+    .asistente:has(.asistente-entrada input:focus) .asistente-panel::after { display: none; }
 }
-@supports (height: 100dvh) { @media (max-width: 575px) { .asistente-panel { height: calc(100dvh - 1rem); } } }
+@supports not (height: 100dvh) { @media (max-width: 575px) { .asistente-panel { height: calc(100vh - var(--vale-alto) - 2.4rem); } } }
 
-/* Movimiento reducido: sin animaciones; los gestos se ven como expresiones fijas */
+/* Movimiento reducido: sin animaciones; los gestos se ven como poses fijas */
 @media (prefers-reduced-motion: reduce) {
-    .asistente *, .vale-pestana, .vale-pestana * { animation: none !important; transition: none !important; }
+    .asistente *, .vale-pestana, .vale-pestana *, .vale-llamar { animation: none !important; transition: none !important; }
     .asistente[data-estado="hablando"] .vale-animada .v-boca-abierta { transform: scaleY(.7); }
 }
